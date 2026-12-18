@@ -1,0 +1,11 @@
+{
+ "updated": "2026-12-18T08:50Z",
+ "status": {
+  "gistemp": "ok",
+  "closeapproach": "ok",
+  "fireballs": "ok",
+  "exoplanets": "ok",
+  "donki": "error: RuntimeError: FLR unavailable",
+  "apod": "ok"
+ }
+}
