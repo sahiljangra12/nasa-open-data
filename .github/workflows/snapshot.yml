@@ -1,7 +1,7 @@
-name: Refresh NASA snapshot
+name: Refresh NASA data
 on:
   schedule:
-    - cron: "23 */3 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,5 +19,5 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshot.json
+          git add data/
           git diff --cached --quiet || (git commit -m "Refresh NASA snapshot" && git push)
