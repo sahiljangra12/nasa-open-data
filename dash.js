@@ -228,11 +228,11 @@ async function loadEvents() {
     const open = ev.filter(e => !e.closed);
     const byCat = {}; ev.forEach(e => byCat[cat(e).id] = (byCat[cat(e).id] || 0) + 1);
     const top = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
-    $('#eFind').textContent = `NASA logged ${fmt(ev.length)} natural events in the past 12 months; ${top[0] ? titles[top[0][0]].toLowerCase() : 'events'} made up ${top[0] ? Math.round(top[0][1] / ev.length * 100) : 0}% of them. ${open.length} are still open today.`;
+    $('#eFind').textContent = `NASA logged ${fmt(ev.length)} natural events in the past 12 months; ${top[0] ? titles[top[0][0]].toLowerCase() : 'events'} made up ${top[0] ? Math.round(top[0][1] / ev.length * 100) : 0}% of them. ${fmt(open.length)} have not yet been marked closed.`;
     const newest = [...ev].sort((a, b) => first(b) - first(a))[0];
     kpis('#eKpi', [
       [fmt(ev.length), 'Events in the last 12 months'],
-      [fmt(open.length), 'Still open today'],
+      [fmt(open.length), 'Not yet marked closed'],
       [top[0] ? fmt(top[0][1]) : '—', top[0] ? `${titles[top[0][0]]}, most common` : 'Most common type'],
       [newest ? dshort(first(newest)) : '—', newest ? `Newest: ${newest.title}` : 'Newest']]);
     const months = []; const d0 = new Date(); for (let i = 11; i >= 0; i--) { const d = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() - i, 1)); months.push(d.toISOString().slice(0, 7)); }
@@ -250,8 +250,9 @@ async function loadEvents() {
 
 /* ---------------- freshness + boot ---------------- */
 const NAMES = [['Global temperature', loadTemp], ['Asteroid flybys', loadAst], ['Fireballs', loadFire], ['Exoplanets', loadExo], ['Space weather', loadSW], ['Earth events', loadEvents]];
-Promise.all(NAMES.map(([, f]) => f().catch(() => null))).then(times => {
-  $('#fresh').innerHTML = NAMES.map(([n], i) => { const t = times[i]; const old = t && Date.now() - Date.parse(t) > 6 * 36e5;
-    return `<span class="${t ? (old ? 'old' : 'ok') : ''}"><b>${esc(n)}</b> · ${t ? (i === 5 ? 'live' : 'updated ' + esc(ago(t))) : 'unavailable'}</span>`; }).join('');
-});
+const st = NAMES.map(() => undefined);
+const chips = () => { $('#fresh').innerHTML = NAMES.map(([n], i) => { const t = st[i]; const old = t && Date.now() - Date.parse(t) > 6 * 36e5;
+  return `<span class="${t ? (old ? 'old' : 'ok') : ''}"><b>${esc(n)}</b> · ${t === undefined ? 'loading…' : t ? (i === 5 ? 'live' : 'updated ' + esc(ago(t))) : 'unavailable'}</span>`; }).join(''); };
+chips();
+NAMES.forEach(([, f], i) => f().catch(() => null).then(t => { st[i] = t || null; chips(); }));
 }
