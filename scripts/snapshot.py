@@ -147,7 +147,7 @@ def _():
         for url in (f"https://kauai.ccmc.gsfc.nasa.gov/DONKI/WS/get/{k}?startDate={s}&endDate={e}",
                     f"https://api.nasa.gov/DONKI/{k}?startDate={s}&endDate={e}&api_key={KEY}"):
             try:
-                rows = getj(url, timeout=60)
+                rows = getj(url, timeout=20)
                 break
             except Exception as ex:
                 print(k, url[:40], ex)
@@ -180,7 +180,7 @@ def _():
 @job("apod")
 def _():
     import xml.etree.ElementTree as ET
-    clean = lambda t: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t or ""))).strip()
+    clean = lambda t: re.sub(r"\s+", " ", html.unescape(re.sub(r"<br\s*/?>", " ", re.sub(r"<(?!br)[^>]+>", "", t or "")))).strip()
     try:
         root = ET.fromstring(fetch("https://science.nasa.gov/feed/apod-basic/"))
         ns = {"apod": "https://science.nasa.gov/apod/", "content": "http://purl.org/rss/1.0/modules/content/"}

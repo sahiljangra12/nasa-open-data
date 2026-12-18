@@ -128,10 +128,10 @@ const snap = fetch('data/snapshot.json', {cache: 'no-cache'}).then(r => r.ok ? r
 async function loadAPOD() {
   try {
     let j;
-    try { j = await getJSON(`https://api.nasa.gov/planetary/apod?api_key=${KEY}&thumbs=true`, 60, 'apod' + ymd(new Date())); }
-    catch (e) { await snap; if (SNAP?.apod?.title) j = SNAP.apod; else throw e; }
+    try { const r = await fetch('data/apod.json', {cache: 'no-cache'}); if (!r.ok) throw 0; j = await r.json(); if (!j.url) throw 0; }
+    catch { j = await getJSON(`https://api.nasa.gov/planetary/apod?api_key=${KEY}&thumbs=true`, 60, 'apod' + ymd(new Date())); }
     const m = $('#apodMedia');
-    if (j.media_type === 'image') m.innerHTML = `<a href="${esc(j.hdurl || j.url)}" target="_blank" rel="noopener"><img src="${esc(j.url)}" alt="${esc(j.title)}"></a>`;
+    if (j.media_type === 'image') m.innerHTML = `<a href="${esc(j.page || j.hdurl || j.url)}" target="_blank" rel="noopener"><img src="${esc(j.url)}" alt="${esc(j.title)}"></a>`;
     else if (j.media_type === 'video' && /youtube|vimeo/.test(j.url)) m.innerHTML = `<iframe src="${esc(j.url)}" title="${esc(j.title)}" allowfullscreen loading="lazy"></iframe>`;
     else m.innerHTML = j.thumbnail_url ? `<a href="https://apod.nasa.gov/apod/astropix.html" target="_blank" rel="noopener"><img src="${esc(j.thumbnail_url)}" alt="${esc(j.title)}"></a>` : `<a class="btn" style="margin:20px" href="https://apod.nasa.gov/apod/astropix.html" target="_blank" rel="noopener">Open today's APOD</a>`;
     $('#apodTitle').textContent = j.title || '';
