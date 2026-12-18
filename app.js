@@ -433,16 +433,27 @@ if (KEY !== 'DEMO_KEY') $('#keyMsg').textContent = 'Using your own key from this
 
 /* ---------- Six questions, answered from the hourly data ---------- */
 const QS = [
- {id:'temp', c:'#ff6b3d', q:'Is Earth getting hotter?', why:'Every tenth of a degree shifts heatwaves, rainfall and sea level. This is the record scientists use to track it.', link:'dashboards.html#climate'},
- {id:'ast', c:'#4c86ff', q:'Is any asteroid coming close?', why:'NASA tracks every known rock that passes near Earth. Most are small and harmless, but finding them early is how we stay safe.', link:'dashboards.html#asteroids'},
+ {id:'temp', w:'w7', c:'#ff6b3d', q:'Is Earth getting hotter?', why:'Every tenth of a degree shifts heatwaves, rainfall and sea level. This is the record scientists use to track it.', link:'dashboards.html#climate'},
+ {id:'ast', w:'w5', c:'#4c86ff', q:'Is any asteroid coming close?', why:'NASA tracks every known rock that passes near Earth. Most are small and harmless, but finding them early is how we stay safe.', link:'dashboards.html#asteroids'},
  {id:'ev', c:'#3ddc97', q:'What is NASA watching on Earth right now?', why:'Satellites spot wildfires, storms and volcanic eruptions as they happen, often before they reach the news.', link:'dashboards.html#events'},
  {id:'fire', c:'#ffb347', q:'How often do space rocks explode in our sky?', why:'Bright fireballs hit the atmosphere every few weeks. Counting them tells us how much natural debris reaches Earth.', link:'dashboards.html#fireballs'},
  {id:'exo', c:'#c69cff', q:'Are there other Earth-like worlds?', why:'Each new planet narrows the search for places where life could exist beyond our solar system.', link:'dashboards.html#exoplanets'},
- {id:'sun', c:'#ffd166', q:'Is the Sun calm or stormy?', why:'Solar eruptions can disrupt satellites, GPS and power grids, and cause auroras far from the poles.', link:'dashboards.html#spaceweather'}
+ {id:'sun', w:'w5', c:'#ffd166', q:'Is the Sun calm or stormy?', why:'Solar eruptions can disrupt satellites, GPS and power grids, and cause auroras far from the poles.', link:'dashboards.html#spaceweather'}
 ];
-const qCard = (x, ans, unit, say) => `<a class="q" style="--c:${x.c}" href="${x.link}"><h3>${esc(x.q)}</h3><div class="ans">${ans}${unit ? `<small>${esc(unit)}</small>` : ''}</div><p class="say">${esc(say)}</p><p class="why">${esc(x.why)}</p><span class="go">See the dashboard →</span></a>`;
-const ans = {};
-const drawQs = () => { $('#qgrid').innerHTML = QS.map(x => ans[x.id] ? qCard(x, ...ans[x.id]) : qCard(x, '…', '', 'Loading the latest NASA data…')).join(''); };
+const HOW = `  <div class="how-tile tile reveal-skip">
+   <div><b>1 · Source</b><h4>Straight from NASA</h4><p>GISS, JPL, the Exoplanet Archive, EONET and DONKI publish the raw data. Nothing here is typed in by hand.</p></div>
+   <div><b>2 · Refresh</b><h4>Pulled every hour</h4><p>An automatic job fetches the latest files hourly, so the numbers move when NASA's do.</p></div>
+   <div><b>3 · Use it</b><h4>Read it, then go deeper</h4><p>Each answer links to a dashboard, and each dashboard links to the original dataset you can download and cite.</p></div>
+  </div>`;
+const qCard = x => `<a class="q ${x.w || ''}" id="q-${x.id}" style="--c:${x.c}" href="${x.link}"><h3>${esc(x.q)}</h3><div class="ans">…</div><div class="viz"></div><p class="say">Loading the latest NASA data…</p><p class="why">${esc(x.why)}</p><span class="go">See the dashboard →</span></a>`;
+const drawQs = () => { $('#qgrid').innerHTML = QS.map(qCard).join('') + HOW; };
+const setQ = (id, a, unit, say, viz = '') => { const el = document.getElementById('q-' + id); if (!el) return;
+  el.querySelector('.ans').innerHTML = `${esc(a)}${unit ? `<small>${esc(unit)}</small>` : ''}`;
+  el.querySelector('.say').textContent = say; const v = el.querySelector('.viz'); v.className = 'viz' + (viz.startsWith('<i') ? ' stripes' : ''); v.innerHTML = viz; };
+const tCol = v => { const st = [[-0.6,[8,48,107]],[-0.3,[66,146,198]],[0,[230,234,245]],[0.4,[251,146,114]],[0.8,[203,24,29]],[1.3,[103,0,13]]]; v = Math.max(-0.6, Math.min(1.3, v));
+  for (let i = 1; i < st.length; i++) if (v <= st[i][0]) { const [a, ca] = st[i-1], [b, cb] = st[i], t = (v - a) / (b - a); return `rgb(${ca.map((x, j) => Math.round(x + (cb[j] - x) * t)).join(',')})`; } };
+const bars = (vals, col) => { const m = Math.max(...vals, 1), w = 100 / vals.length;
+  return `<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">${vals.map((v, i) => `<rect x="${(i * w + w * .15).toFixed(2)}" y="${(40 - v / m * 38).toFixed(2)}" width="${(w * .7).toFixed(2)}" height="${(v / m * 38).toFixed(2)}" rx=".6" fill="${col}" opacity="${(.45 + .55 * i / vals.length).toFixed(2)}"/>`).join('')}</svg>`; };
 const sign = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
 const dget = n => fetch(`data/${n}.json`, {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.json(); });
 async function loadQuestions() {
@@ -451,29 +462,35 @@ async function loadQuestions() {
   const jobs = {
     temp: async () => { const g = await dget('gistemp'), a = g.annual.at(-1), top = [...g.annual].sort((x, y) => y[1] - x[1]);
       const since = Math.min(...top.slice(0, 10).map(r => r[0]));
-      return [sign(a[1]), '°C', `Yes. ${a[0]} was ${a[1].toFixed(2)} °C warmer than the 1951–1980 average, and all ten hottest years on record came after ${since - 1}.`]; },
+      return [sign(a[1]), '°C', `Yes. ${a[0]} was ${a[1].toFixed(2)} °C warmer than the 1951–1980 average, and all ten hottest years on record came after ${since - 1}.`, g.annual.map(([y, v]) => `<i style="background:${tCol(v)}" title="${y}"></i>`).join('')]; },
     ast: async () => { const j = await dget('closeapproach'), now = Date.now();
       const t = s => { const m = s.match(/(\d{4})-(\w{3})-(\d{2}) (\d{2}):(\d{2})/); return m ? Date.UTC(+m[1], MON[m[2]], +m[3], +m[4], +m[5]) : NaN; };
       const next = j.rows.map(r => ({...r, t: t(r.date)})).filter(r => r.t >= now).sort((a, b) => a.ld - b.ld);
       const c = next[0];
       if (!/^\d/.test($('#sNeo').textContent)) { $('#sNeo').textContent = next.length; $('#sNeo').nextElementSibling.textContent = 'asteroid flybys closer than 20 Moon distances, next 60 days'; }
-      return [String(next.length), 'flybys', c ? `Over the next 60 days. The closest, ${c.name.replace(/[()]/g, '').trim()}, passes on ${new Date(c.t).toLocaleDateString([], {month: 'short', day: 'numeric', timeZone: 'UTC'})} at ${c.ld.toFixed(1)} times the Moon's distance. Every one passes clear of Earth.` : 'No close passes in the next 60 days.']; },
+      const t0 = now - 30 * 864e5, t1 = now + 60 * 864e5, all = j.rows.map(r => ({...r, t: t(r.date)})).filter(r => !isNaN(r.t));
+      const dots = `<svg viewBox="0 0 300 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><line x1="${((now - t0) / (t1 - t0) * 300).toFixed(1)}" x2="${((now - t0) / (t1 - t0) * 300).toFixed(1)}" y1="0" y2="40" stroke="#fc3d21" stroke-width="1" stroke-dasharray="3 3"/>${all.map(r => `<circle cx="${((r.t - t0) / (t1 - t0) * 300).toFixed(2)}" cy="${(3 + r.ld / 20 * 34).toFixed(2)}" r="1.6" fill="${r.t >= now ? '#8fb3ff' : 'rgba(170,182,204,.55)'}"/>`).join('')}</svg>`;
+      return [String(next.length), 'flybys', c ? `Over the next 60 days. The closest, ${c.name.replace(/[()]/g, '').trim()}, passes on ${new Date(c.t).toLocaleDateString([], {month: 'short', day: 'numeric', timeZone: 'UTC'})} at ${c.ld.toFixed(1)} times the Moon's distance. Every one passes clear of Earth.` : 'No close passes in the next 60 days.', dots]; },
     ev: async () => { const j = await getJSON('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=60', 4, 'eonet'); const ev = j.events || [];
       const n = {}; ev.forEach(e => { const k = e.categories?.[0]?.title || 'Other'; n[k] = (n[k] || 0) + 1; });
       const top = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${v} ${k.toLowerCase()}`);
-      return [String(ev.length), 'open events', `Active right now, including ${top.join(', ')}.`]; },
+      const tot = ev.length || 1, cols = ['#ff7a45', '#9fe7ff', '#ff3d6e', '#7aa7ff', '#ffd166'];
+      const stack = `<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" style="height:14px;border-radius:7px">${(() => { let x = 0; return Object.entries(n).sort((a, b) => b[1] - a[1]).map(([, v], i) => { const w = v / tot * 100, r = `<rect x="${x.toFixed(2)}" y="0" width="${w.toFixed(2)}" height="12" fill="${cols[i % 5]}"/>`; x += w; return r; }).join(''); })()}</svg>`;
+      return [String(ev.length), 'open events', `Active right now, including ${top.join(', ')}.`, stack]; },
     fire: async () => { const j = await dget('fireballs'), yr = Date.now() - 365 * 864e5;
       const r = j.rows.filter(x => Date.parse(x.date.replace(' ', 'T') + 'Z') > yr);
-      return [String(r.length), 'in 12 months', `About one every ${Math.round(365 / Math.max(r.length, 1))} days was big enough for US sensors to record. Almost all burn up harmlessly.`]; },
+      const yN = new Date().getUTCFullYear(), per = Array.from({length: 20}, (_, i) => j.rows.filter(x => +x.date.slice(0, 4) === yN - 19 + i).length);
+      return [String(r.length), 'in 12 months', `About one every ${Math.round(365 / Math.max(r.length, 1))} days was big enough for US sensors to record. Almost all burn up harmlessly.`, bars(per, '#ffb347')]; },
     exo: async () => { const j = await dget('exoplanets'), ix = j.cols.indexOf('pl_rade');
       const rocky = j.rows.filter(r => r[ix] != null && r[ix] <= 1.6).length;
-      return [j.count.toLocaleString('en-US'), 'planets', `Confirmed so far. ${rocky.toLocaleString('en-US')} of them are close to Earth's size, small enough to likely be rocky.`]; },
+      const yi = j.cols.indexOf('disc_year'), yN = new Date().getUTCFullYear(), per = Array.from({length: 25}, (_, i) => j.rows.filter(r => r[yi] === yN - 24 + i).length);
+      return [j.count.toLocaleString('en-US'), 'planets', `Confirmed so far. ${rocky.toLocaleString('en-US')} of them are close to Earth's size, small enough to likely be rocky.`, bars(per, '#c69cff')]; },
     sun: async () => { const j = await dget('donki');
       if (!j.cme) return ['—', '', 'NASA\'s space-weather service is not responding right now. This answer fills in at the next hourly refresh.'];
       const sp = j.cme.filter(r => r.speed), fast = Math.max(0, ...sp.map(r => r.speed)), kp = Math.max(0, ...(j.gst || []).map(r => r.kp));
       return [String(j.cme.length), 'eruptions', `Coronal mass ejections in the last 90 days; the fastest left the Sun at ${Math.round(fast).toLocaleString('en-US')} km/s.${kp ? ` Strongest storm at Earth: Kp ${kp.toFixed(1)}.` : ''}`]; }
   };
-  await Promise.all(Object.entries(jobs).map(([k, f]) => f().then(v => { ans[k] = v; drawQs(); }).catch(() => { ans[k] = ['—', '', 'This answer could not be loaded right now. It retries automatically.']; drawQs(); })));
+  await Promise.all(Object.entries(jobs).map(([k, f]) => f().then(v => setQ(k, ...v)).catch(e => { console.warn('q', k, e); setQ(k, '—', '', 'This answer could not be loaded right now. It retries automatically.'); })));
 }
 
 /* ---------- boot + live refresh ---------- */

@@ -161,7 +161,7 @@ async function loadExo() {
       options: {interaction: {mode: 'index', intersect: false}, scales: {x: {stacked: true, grid: {display: false}, ticks: {maxTicksLimit: 10}}, y: {stacked: true}}}});
     draw('xScatter', {type: 'scatter', data: {datasets: METHODS.map(([m, c]) => ({label: m, backgroundColor: c + 'aa', pointRadius: 1.8, pointHoverRadius: 5,
       data: R.filter(r => meth(r) === m && r[ix.pl_orbper] > 0 && r[ix.pl_rade] > 0).map(r => ({x: r[ix.pl_orbper], y: r[ix.pl_rade], n: r[ix.pl_name]}))}))},
-      options: {scales: {x: {type: 'logarithmic', title: {display: true, text: 'Orbital period (days)'}, ticks: {maxRotation: 0, autoSkip: false, callback: v => ({0.1: '0.1', 1: '1', 10: '10', 100: '100', 1000: '1k', 10000: '10k', 100000: '100k'})[v] ?? ''}},
+      options: {scales: {x: {type: 'logarithmic', grid: {display: false}, title: {display: true, text: 'Orbital period (days)'}, ticks: {maxRotation: 0, autoSkip: false, callback: v => ({0.1: '0.1', 1: '1', 10: '10', 100: '100', 1000: '1k', 10000: '10k', 100000: '100k'})[v] ?? ''}},
         y: {type: 'logarithmic', title: {display: true, text: 'Radius (Earth = 1)'}, ticks: {callback: v => [0.5, 1, 2, 5, 10, 20].includes(v) ? v : ''}}},
         plugins: {tooltip: {callbacks: {label: c => `${c.raw.n}: ${fmt(c.raw.y, 2)} R⊕, ${fmt(c.raw.x, c.raw.x < 10 ? 2 : 0)} days`}}}}});
     return j._updated;

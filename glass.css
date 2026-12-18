@@ -1,0 +1,96 @@
+/* Glassmorphism + bento layer for NASA Open Data Atlas.
+   Selectors are prefixed with `body` so they win over each section's own styles. */
+:root{
+  --glass:rgba(255,255,255,.055);
+  --glass-2:rgba(255,255,255,.085);
+  --glass-line:rgba(255,255,255,.12);
+  --glass-hi:rgba(255,255,255,.22);
+  --blur:saturate(150%) blur(20px);
+  --rr:24px;
+}
+body{background:#03050c}
+
+/* ---------- sky: aurora glows + starfield behind everything ---------- */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(1200px 800px at 50% -10%,#0b1430 0%,#03050c 60%)}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.sky i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;mix-blend-mode:screen;will-change:transform}
+.sky i:nth-child(2){width:46vw;height:46vw;left:-12vw;top:-10vw;background:#1f4fff;animation:drift1 38s ease-in-out infinite alternate}
+.sky i:nth-child(3){width:38vw;height:38vw;right:-10vw;top:18vh;background:#7a2cff;opacity:.38;animation:drift2 44s ease-in-out infinite alternate}
+.sky i:nth-child(4){width:34vw;height:34vw;left:30vw;bottom:-18vw;background:#ff4d2e;opacity:.22;animation:drift3 52s ease-in-out infinite alternate}
+.sky i:nth-child(5){width:26vw;height:26vw;right:18vw;bottom:10vh;background:#16c7a0;opacity:.18;animation:drift1 60s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(8vw,6vh) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-10vw,8vh) scale(.9)}}
+@keyframes drift3{to{transform:translate(-6vw,-10vh) scale(1.15)}}
+
+/* ---------- glass surfaces ---------- */
+body .card,body .stat,body .ds,body .res,body .topic,body .kpi,body .q,body .tbl,body .keybox,body .chip,body .pill,body .btn,body .how div,body .bento>*,body .find input,body .fresh span,body .tabs a,body .ctl button,body .maplayers button,body .mapnote{
+  background:linear-gradient(180deg,var(--glass-2),var(--glass));
+  border:1px solid var(--glass-line);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 40px -18px rgba(0,0,0,.7);
+}
+body .card,body .q,body .tbl,body .keybox,body .bento>*,body .how div{border-radius:var(--rr)}
+body .card:hover,body .ds:hover,body .q:hover,body .res:hover,body .bento>.tile:hover{border-color:var(--glass-hi);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.04),0 0 50px -12px color-mix(in srgb,var(--c,#4c86ff) 55%,transparent)}
+body .chip[aria-pressed=true],body .ctl button[aria-pressed=true],body .maplayers button[aria-pressed=true]{background:rgba(255,255,255,.92);color:#05070f;border-color:#fff}
+body .btn.pri{background:linear-gradient(180deg,#5b93ff,#3a6ff0);border-color:rgba(255,255,255,.25)}
+body header{background:rgba(5,8,18,.55);-webkit-backdrop-filter:saturate(160%) blur(22px);backdrop-filter:saturate(160%) blur(22px);border-bottom:1px solid var(--glass-line)}
+body #catalog,body #images{background:transparent;border-color:transparent}
+body .hero{background:none}
+body .media,body .epic,body .map{border:1px solid var(--glass-line)}
+body .kpis div:not(.kpi){background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+body .ds{border-left:3px solid var(--c,var(--blue))}
+body .q{border-top:1px solid var(--glass-line)}
+
+/* ---------- bento hero ---------- */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(118px,auto);gap:14px}
+.bento>*{position:relative;padding:22px;overflow:hidden;min-width:0}
+.b-title{grid-column:1/9;grid-row:1/3;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,3vw,40px)!important}
+.b-title h1{font-size:clamp(36px,4.6vw,60px);font-weight:700;margin:16px 0 14px;line-height:1.02;letter-spacing:-.02em}
+.b-title h1 em{font-style:normal;background:linear-gradient(90deg,#8fb3ff,#c69cff 50%,#ff9a7a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b-title .lead{font-size:17.5px;color:#c9d3e6;max-width:620px;margin:0 0 22px}
+.b-stat{display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.b-stat b{font-family:Saira;font-size:clamp(30px,3vw,42px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.b-stat span{font-size:13.5px;color:#aab6cc;line-height:1.35}
+.b-stat::before{content:"";position:absolute;top:18px;left:22px;width:28px;height:4px;border-radius:4px;background:var(--c)}
+.s1{grid-column:9/13;grid-row:1}.s2{grid-column:9/13;grid-row:2}
+.b-map{grid-column:1/9;grid-row:3/6;padding:0!important;min-height:470px}
+.s3{grid-column:9/13;grid-row:3}.s4{grid-column:9/13;grid-row:4}
+.b-cta{grid-column:9/13;grid-row:5;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.b-cta a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 18px;border-radius:14px;text-decoration:none;font-weight:600;border:1px solid var(--glass-line);background:rgba(255,255,255,.06)}
+.b-cta a.pri{background:linear-gradient(180deg,#5b93ff,#3a6ff0);border-color:rgba(255,255,255,.25)}
+.b-cta a::after{content:"→";opacity:.8}
+@media(max-width:960px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .b-title{grid-column:1/-1;grid-row:auto}
+  .s1,.s2,.s3,.s4{grid-column:auto;grid-row:auto}
+  .b-map{grid-column:1/-1;grid-row:auto;min-height:62vh}
+  .b-cta{grid-column:1/-1;grid-row:auto}
+}
+@media(max-width:420px){.bento>*{padding:16px}.b-stat::before{top:14px;left:16px}}
+
+/* ---------- bento questions ---------- */
+.qbento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.qbento .q{grid-column:span 4}
+.qbento .q.w7{grid-column:span 7}.qbento .q.w5{grid-column:span 5}
+.qbento .how-tile{grid-column:span 7;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:22px;border-radius:var(--rr)}
+.how-tile div{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important}
+@media(max-width:960px){.qbento .q,.qbento .q.w7,.qbento .q.w5{grid-column:span 6}.qbento .how-tile{grid-column:1/-1}}
+@media(max-width:620px){.qbento .q,.qbento .q.w7,.qbento .q.w5,.qbento .how-tile{grid-column:1/-1}.qbento .how-tile{grid-template-columns:minmax(0,1fr)}}
+body .q{gap:10px}
+body .q::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:radial-gradient(500px 160px at 0% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%)}
+.viz{margin:4px 0 2px}
+.viz.stripes{display:flex;height:34px;border-radius:9px;overflow:hidden}
+.viz.stripes i{flex:1;min-width:0}
+.viz svg{display:block;width:100%;height:56px}
+
+/* ---------- scroll reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(26px) scale(.965);filter:blur(6px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .7s ease;transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;filter:none}.sky i{animation:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  body .card,body .stat,body .q,body .bento>*,body .kpi,body .ds{background:rgba(16,22,40,.92)}
+}
+.how-tile b{display:block;font-family:Saira;font-size:14px;color:#8fb3ff;margin-bottom:6px}
+.how-tile h4{margin:0 0 6px;font-size:18px;font-family:Saira;font-weight:600}
+.how-tile p{margin:0;color:#aab6cc;font-size:14px;line-height:1.45}
+.qbento .sun-pad{grid-column:span 5}

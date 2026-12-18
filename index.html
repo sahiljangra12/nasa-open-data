@@ -32,8 +32,11 @@ section{padding:clamp(56px,8vw,96px) 0}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="glass.css?v=1">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<div class="sky" aria-hidden="true"><canvas id="stars"></canvas><i></i><i></i><i></i><i></i></div>
 
 <style>
 header{position:sticky;top:0;z-index:1000;background:rgba(5,7,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -84,68 +87,25 @@ nav a:hover{color:var(--ink);background:var(--panel)}
 @media(max-width:420px){.stat{padding:12px}.mapnote{display:none}}
 </style>
 <div class="hero" id="top">
- <div class="wrap hero-grid">
-  <div>
-   <span class="pill"><span class="dot"></span><span id="liveTxt">Connecting to NASA feeds…</span></span>
+ <div class="wrap bento">
+  <div class="b-title tile">
+   <span class="pill" style="align-self:flex-start"><span class="dot"></span><span id="liveTxt">Connecting to NASA feeds…</span></span>
    <h1>What is NASA's data <em>telling us</em> right now?</h1>
    <p class="lead">NASA publishes tens of thousands of datasets, scattered across dozens of archives and written for specialists. This site turns the most important ones into plain answers that update every hour, and shows you exactly where the raw data lives.</p>
-   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px"><a href="#questions" style="display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none">See today's answers</a><a href="dashboards.html" style="display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:500;text-decoration:none">Open dashboards</a></div>
-   <div class="stats">
-    <div class="stat"><b id="sCmr">—</b><span>dataset collections in NASA's Earth-science catalog (CMR)</span></div>
-    <div class="stat"><b id="sEvents">—</b><span>natural events NASA is tracking right now</span></div>
-    <div class="stat"><b id="sNeo">—</b><span>asteroids passing Earth today</span></div>
-    <div class="stat"><b id="sPlanets">—</b><span>confirmed exoplanets in NASA's archive</span></div>
-   </div>
   </div>
-  <div class="mapbox">
+  <div class="b-stat s1 tile" style="--c:#4c86ff"><b id="sCmr">—</b><span>dataset collections in NASA's Earth-science catalog</span></div>
+  <div class="b-stat s2 tile" style="--c:#3ddc97"><b id="sEvents">—</b><span>natural events NASA is tracking right now</span></div>
+  <div class="b-map tile mapbox">
    <div id="map" role="img" aria-label="Satellite map of Earth with current natural events"></div>
    <div class="maplayers" id="layers" role="group" aria-label="Map layer"></div>
    <div class="mapnote" id="mapnote"></div>
   </div>
+  <div class="b-stat s3 tile" style="--c:#ffb347"><b id="sNeo">—</b><span>asteroid flybys closer than 20 Moon distances, next 60 days</span></div>
+  <div class="b-stat s4 tile" style="--c:#c69cff"><b id="sPlanets">—</b><span>confirmed exoplanets in NASA's archive</span></div>
+  <div class="b-cta tile"><a class="pri" href="#questions">See today's answers</a><a href="dashboards.html">Open the dashboards</a></div>
  </div>
 </div>
 
-<style>
-.board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.2vw,24px);display:flex;flex-direction:column;gap:14px}
-.card h3{font-size:22px;font-weight:600}
-.card .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:4px 12px}.card .top>div{flex:1 1 220px}
-.src{font-size:13px;color:var(--mute)}
-.upd{font-size:12.5px;color:var(--mute);white-space:nowrap;padding-top:4px}
-.c7{grid-column:span 7}.c5{grid-column:span 5}.c6{grid-column:span 6}.c4{grid-column:span 4}.c8{grid-column:span 8}.c12{grid-column:span 12}
-@media(max-width:960px){.c7,.c5,.c6,.c4,.c8{grid-column:span 12}}
-.media{border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
-.media img,.media iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
-.epic{aspect-ratio:1;max-height:420px;margin:0 auto;width:100%;border-radius:50%;background:radial-gradient(#0b1633,#000);overflow:hidden}
-.epic img{width:100%;height:100%;object-fit:cover}
-.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin:0;color:#c3cde0}
-.clamp.open{-webkit-line-clamp:unset}
-.link{background:none;border:0;padding:0;color:#8fb3ff;cursor:pointer;font-weight:500;text-decoration:underline;text-underline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;font-weight:500;font-size:15px}
-.btn:hover{border-color:rgba(160,185,255,.35)}
-.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-.rows{display:flex;flex-direction:column;gap:10px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;font-size:15px}
-.row .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .val{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;text-align:right}
-.track{grid-column:1/-1;height:7px;background:rgba(255,255,255,.06);border-radius:9px;overflow:hidden}
-.track i{display:block;height:100%;border-radius:9px;background:var(--blue)}
-.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;background:rgba(252,61,33,.16);color:#ff8b73;margin-left:6px;vertical-align:1px}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.kpis div{background:var(--bg2);border-radius:12px;padding:12px}
-.kpis b{display:block;font-family:Saira;font-size:26px;font-weight:600;line-height:1.1}
-.kpis span{font-size:13px;color:var(--mute)}
-.err{color:#ffb4a6;font-size:14.5px}
-.skel{height:14px;border-radius:7px;background:linear-gradient(90deg,#141d35,#1c2848,#141d35);background-size:200% 100%;animation:sh 1.4s infinite}
-@keyframes sh{to{background-position:-200% 0}}
-.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
-.list li:first-child{border-top:0}
-.list .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-decoration:none;line-height:1.4}.list a.t:hover,.row a:hover{color:#8fb3ff;text-decoration:underline}.row a{text-decoration:none}
-.list .d{color:var(--mute);font-size:13px;white-space:nowrap}
-.sw{width:10px;height:10px;border-radius:50%}
-.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-</style>
 <style>
 #questions{padding-bottom:clamp(30px,4vw,48px)}
 .qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -169,12 +129,8 @@ nav a:hover{color:var(--ink);background:var(--panel)}
 <section id="questions">
  <div class="wrap">
   <div class="sec-head"><div><h2>Six questions, answered live</h2><p>Every answer below was worked out from NASA's own data within the last hour. Tap one to see the full dashboard behind it.</p></div></div>
-  <div class="qgrid" id="qgrid"></div>
-  <div class="how">
-   <div><b>1 · Source</b><h4>Straight from NASA</h4><p>GISS, JPL, the Exoplanet Archive, EONET and DONKI publish the raw data. Nothing here is typed in by hand.</p></div>
-   <div><b>2 · Refresh</b><h4>Pulled every hour</h4><p>An automatic job fetches the latest files hourly, so the numbers move when NASA's do.</p></div>
-   <div><b>3 · Use it</b><h4>Read it, then go deeper</h4><p>Each answer links to a dashboard, and each dashboard links to the original dataset you can download and cite.</p></div>
-  </div>
+  <div class="qbento" id="qgrid"></div>
+
  </div>
 </section>
 
@@ -353,6 +309,7 @@ footer a{color:#c3cde0}
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=7"></script>
+<script src="fx.js?v=2"></script>
 </body>
 </html>
