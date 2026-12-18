@@ -71,7 +71,7 @@ header{position:sticky;top:0;z-index:1000;background:rgba(5,7,15,.86);backdrop-f
 </style>
 <div class="wrap intro">
  <h1>Live dashboards on NASA's main datasets</h1>
- <p>Six datasets, pulled from NASA's own archives every hour and drawn as charts you can explore. Hover or tap any point for its exact value.</p>
+ <p>Each dashboard answers one big question with NASA's own data: what is happening, why it matters, and where to get the raw numbers. Data refreshes every hour; hover or tap any point for its exact value.</p>
  <div class="fresh" id="fresh"><span>Loading data…</span></div>
 </div>
 
@@ -82,6 +82,8 @@ header{position:sticky;top:0;z-index:1000;background:rgba(5,7,15,.86);backdrop-f
 .dash-h h2::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
 .dash-h p{margin:8px 0 0;color:var(--mute);max-width:680px}
 .dash-h .finding{color:var(--ink);font-size:17px}
+.dash-h .why{color:#c3cde0;font-size:15px;margin-top:10px}.dash-h .why b{color:var(--c);font-weight:600}
+.dash-h .get{font-size:13.5px;margin-top:8px}.dash-h .get a{color:#8fb3ff}
 .src{font-size:13px;color:var(--mute)}
 .src a{color:#8fb3ff}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
@@ -131,7 +133,7 @@ td a{color:#8fb3ff;text-decoration:none}
 <main class="wrap">
 
 <section class="dash" id="climate" style="--c:#ff6b3d">
- <div class="dash-h"><div><h2>Global temperature</h2><p class="finding" id="tFind">Loading NASA's surface temperature record…</p></div>
+ <div class="dash-h"><div><h2>Global temperature</h2><p class="finding" id="tFind">Loading NASA's surface temperature record…</p><p class="why"><b>Why it matters:</b> A warmer planet means more extreme heat, heavier downpours and rising seas. This NASA record is one of the main datasets climate scientists use to measure it.</p><p class="get"><a href="data/gistemp.json" download>This page's data (JSON)</a> · <a href="https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv" target="_blank" rel="noopener">Original NASA source</a></p></div>
   <span class="src">NASA GISS <a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noopener">GISTEMP v4</a> · vs. 1951–1980 average</span></div>
  <div class="kpis" id="tKpi"></div>
  <div class="grid">
@@ -143,7 +145,7 @@ td a{color:#8fb3ff;text-decoration:none}
 </section>
 
 <section class="dash" id="asteroids" style="--c:#4c86ff">
- <div class="dash-h"><div><h2>Asteroid flybys</h2><p class="finding" id="aFind">Loading JPL close-approach data…</p></div>
+ <div class="dash-h"><div><h2>Asteroid flybys</h2><p class="finding" id="aFind">Loading JPL close-approach data…</p><p class="why"><b>Why it matters:</b> Finding near-Earth asteroids early is planetary defence: the sooner one is spotted, the more time there is to study or deflect it.</p><p class="get"><a href="data/closeapproach.json" download>This page's data (JSON)</a> · <a href="https://ssd-api.jpl.nasa.gov/doc/cad.html" target="_blank" rel="noopener">Original NASA source</a></p></div>
   <span class="src">JPL CNEOS <a href="https://cneos.jpl.nasa.gov/ca/" target="_blank" rel="noopener">close approaches</a> · within 0.05 au (≈19.5 Moon distances)</span></div>
  <div class="kpis" id="aKpi"></div>
  <div class="grid">
@@ -153,7 +155,7 @@ td a{color:#8fb3ff;text-decoration:none}
 </section>
 
 <section class="dash" id="fireballs" style="--c:#ffb347">
- <div class="dash-h"><div><h2>Fireballs</h2><p class="finding" id="fFind">Loading fireball reports…</p></div>
+ <div class="dash-h"><div><h2>Fireballs</h2><p class="finding" id="fFind">Loading fireball reports…</p><p class="why"><b>Why it matters:</b> Fireballs show how often natural space rocks hit our atmosphere and how much energy they release, which helps size the real impact risk.</p><p class="get"><a href="data/fireballs.json" download>This page's data (JSON)</a> · <a href="https://ssd-api.jpl.nasa.gov/doc/fireball.html" target="_blank" rel="noopener">Original NASA source</a></p></div>
   <span class="src">JPL CNEOS <a href="https://cneos.jpl.nasa.gov/fireballs/" target="_blank" rel="noopener">fireball data</a> · bright meteors seen by US government sensors</span></div>
  <div class="kpis" id="fKpi"></div>
  <div class="grid">
@@ -163,7 +165,7 @@ td a{color:#8fb3ff;text-decoration:none}
 </section>
 
 <section class="dash" id="exoplanets" style="--c:#c69cff">
- <div class="dash-h"><div><h2>Exoplanets</h2><p class="finding" id="xFind">Loading the Exoplanet Archive…</p></div>
+ <div class="dash-h"><div><h2>Exoplanets</h2><p class="finding" id="xFind">Loading the Exoplanet Archive…</p><p class="why"><b>Why it matters:</b> Each planet found helps answer whether Earth is unusual, and points future telescopes at the worlds most worth studying for signs of life.</p><p class="get"><a href="data/exoplanets.json" download>This page's data (JSON)</a> · <a href="https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html" target="_blank" rel="noopener">Original NASA source</a></p></div>
   <span class="src">NASA <a href="https://exoplanetarchive.ipac.caltech.edu" target="_blank" rel="noopener">Exoplanet Archive</a> · Planetary Systems Composite table</span></div>
  <div class="kpis" id="xKpi"></div>
  <div class="grid">
@@ -173,7 +175,7 @@ td a{color:#8fb3ff;text-decoration:none}
 </section>
 
 <section class="dash" id="spaceweather" style="--c:#ffd166">
- <div class="dash-h"><div><h2>Space weather</h2><p class="finding" id="sFind">Loading DONKI…</p></div>
+ <div class="dash-h"><div><h2>Space weather</h2><p class="finding" id="sFind">Loading DONKI…</p><p class="why"><b>Why it matters:</b> Solar storms can knock out satellites, degrade GPS and stress power grids. Tracking eruptions gives operators hours to days of warning.</p><p class="get"><a href="data/donki.json" download>This page's data (JSON)</a> · <a href="https://kauai.ccmc.gsfc.nasa.gov/DONKI/" target="_blank" rel="noopener">Original NASA source</a></p></div>
   <span class="src">NASA CCMC <a href="https://kauai.ccmc.gsfc.nasa.gov/DONKI/" target="_blank" rel="noopener">DONKI</a> · last 90 days</span></div>
  <div class="kpis" id="sKpi"></div>
  <div class="grid">
@@ -184,7 +186,7 @@ td a{color:#8fb3ff;text-decoration:none}
 </section>
 
 <section class="dash" id="events" style="--c:#3ddc97">
- <div class="dash-h"><div><h2>Earth events</h2><p class="finding" id="eFind">Loading EONET (live)…</p></div>
+ <div class="dash-h"><div><h2>Earth events</h2><p class="finding" id="eFind">Loading EONET (live)…</p><p class="why"><b>Why it matters:</b> These are the disasters satellites are watching as they unfold, the same feed responders and researchers use to see where to look.</p><p class="get"><a href="https://eonet.gsfc.nasa.gov/docs/v3" target="_blank" rel="noopener">Original NASA source</a></p></div>
   <span class="src">NASA <a href="https://eonet.gsfc.nasa.gov" target="_blank" rel="noopener">EONET</a> · last 12 months, fetched live in your browser</span></div>
  <div class="kpis" id="eKpi"></div>
  <div class="grid">
@@ -209,6 +211,6 @@ footer a{color:#c3cde0}
 
 <script src="vendor/chart.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="dash.js?v=3"></script>
+<script src="dash.js?v=4"></script>
 </body>
 </html>

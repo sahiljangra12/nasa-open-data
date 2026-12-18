@@ -52,7 +52,7 @@ nav a:hover{color:var(--ink);background:var(--panel)}
    NASA Open Data Atlas
   </a>
   <nav class="scroll" aria-label="Sections">
-   <a href="dashboards.html" style="color:var(--ink);background:var(--blue)">Dashboards</a><a href="#live">Live</a><a href="#earth">Earth events</a><a href="#space">Space</a><a href="#catalog">Catalog</a><a href="#search">Dataset search</a><a href="#images">Images</a><a href="#apis">APIs</a>
+   <a href="#questions">Questions</a><a href="dashboards.html" style="color:var(--ink);background:var(--blue)">Dashboards</a><a href="#live">Live</a><a href="#earth">Earth events</a><a href="#space">Space</a><a href="#catalog">Catalog</a><a href="#search">Dataset search</a><a href="#images">Images</a><a href="#apis">APIs</a>
   </nav>
  </div>
 </header>
@@ -87,9 +87,9 @@ nav a:hover{color:var(--ink);background:var(--panel)}
  <div class="wrap hero-grid">
   <div>
    <span class="pill"><span class="dot"></span><span id="liveTxt">Connecting to NASA feeds…</span></span>
-   <h1>NASA's open data, <em>sorted</em> and <em>live</em>.</h1>
-   <p class="lead">Every major NASA data archive in one place, grouped by science area, next to live feeds pulled from NASA's own public APIs as you read.</p>
-   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px"><a href="dashboards.html" style="display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none">Open live dashboards</a><a href="#catalog" style="display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:500;text-decoration:none">Browse the catalog</a></div>
+   <h1>What is NASA's data <em>telling us</em> right now?</h1>
+   <p class="lead">NASA publishes tens of thousands of datasets, scattered across dozens of archives and written for specialists. This site turns the most important ones into plain answers that update every hour, and shows you exactly where the raw data lives.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px"><a href="#questions" style="display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none">See today's answers</a><a href="dashboards.html" style="display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:500;text-decoration:none">Open dashboards</a></div>
    <div class="stats">
     <div class="stat"><b id="sCmr">—</b><span>dataset collections in NASA's Earth-science catalog (CMR)</span></div>
     <div class="stat"><b id="sEvents">—</b><span>natural events NASA is tracking right now</span></div>
@@ -146,6 +146,38 @@ nav a:hover{color:var(--ink);background:var(--panel)}
 .sw{width:10px;height:10px;border-radius:50%}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 </style>
+<style>
+#questions{padding-bottom:clamp(30px,4vw,48px)}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:960px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.q{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:var(--r);padding:20px 20px 18px;text-decoration:none;transition:transform .15s,border-color .15s}
+.q:hover{transform:translateY(-3px);border-color:rgba(160,185,255,.3);border-top-color:var(--c)}
+.q h3{font-size:21px;font-weight:600;line-height:1.2}
+.q .ans{font-family:Saira;font-size:clamp(34px,4vw,44px);font-weight:600;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.q .ans small{font-size:.42em;color:var(--mute);font-weight:500;margin-left:4px}
+.q .say{margin:0;color:var(--ink);font-size:15.5px;line-height:1.45}
+.q .why{margin:0;color:var(--mute);font-size:14px;line-height:1.45}
+.q .go{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:#8fb3ff}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+.how div{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:linear-gradient(180deg,rgba(76,134,255,.08),transparent)}
+.how b{display:block;font-family:Saira;font-size:15px;color:#8fb3ff;margin-bottom:6px}
+.how h4{margin:0 0 6px;font-size:18px;font-family:Saira;font-weight:600}
+.how p{margin:0;color:var(--mute);font-size:14.5px}
+</style>
+<section id="questions">
+ <div class="wrap">
+  <div class="sec-head"><div><h2>Six questions, answered live</h2><p>Every answer below was worked out from NASA's own data within the last hour. Tap one to see the full dashboard behind it.</p></div></div>
+  <div class="qgrid" id="qgrid"></div>
+  <div class="how">
+   <div><b>1 · Source</b><h4>Straight from NASA</h4><p>GISS, JPL, the Exoplanet Archive, EONET and DONKI publish the raw data. Nothing here is typed in by hand.</p></div>
+   <div><b>2 · Refresh</b><h4>Pulled every hour</h4><p>An automatic job fetches the latest files hourly, so the numbers move when NASA's do.</p></div>
+   <div><b>3 · Use it</b><h4>Read it, then go deeper</h4><p>Each answer links to a dashboard, and each dashboard links to the original dataset you can download and cite.</p></div>
+  </div>
+ </div>
+</section>
+
 <section id="live">
  <div class="wrap">
   <div class="sec-head">
@@ -321,6 +353,6 @@ footer a{color:#c3cde0}
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

@@ -431,11 +431,57 @@ $('#keySave').addEventListener('click', () => {
 });
 if (KEY !== 'DEMO_KEY') $('#keyMsg').textContent = 'Using your own key from this browser.';
 
+/* ---------- Six questions, answered from the hourly data ---------- */
+const QS = [
+ {id:'temp', c:'#ff6b3d', q:'Is Earth getting hotter?', why:'Every tenth of a degree shifts heatwaves, rainfall and sea level. This is the record scientists use to track it.', link:'dashboards.html#climate'},
+ {id:'ast', c:'#4c86ff', q:'Is any asteroid coming close?', why:'NASA tracks every known rock that passes near Earth. Most are small and harmless, but finding them early is how we stay safe.', link:'dashboards.html#asteroids'},
+ {id:'ev', c:'#3ddc97', q:'What is NASA watching on Earth right now?', why:'Satellites spot wildfires, storms and volcanic eruptions as they happen, often before they reach the news.', link:'dashboards.html#events'},
+ {id:'fire', c:'#ffb347', q:'How often do space rocks explode in our sky?', why:'Bright fireballs hit the atmosphere every few weeks. Counting them tells us how much natural debris reaches Earth.', link:'dashboards.html#fireballs'},
+ {id:'exo', c:'#c69cff', q:'Are there other Earth-like worlds?', why:'Each new planet narrows the search for places where life could exist beyond our solar system.', link:'dashboards.html#exoplanets'},
+ {id:'sun', c:'#ffd166', q:'Is the Sun calm or stormy?', why:'Solar eruptions can disrupt satellites, GPS and power grids, and cause auroras far from the poles.', link:'dashboards.html#spaceweather'}
+];
+const qCard = (x, ans, unit, say) => `<a class="q" style="--c:${x.c}" href="${x.link}"><h3>${esc(x.q)}</h3><div class="ans">${ans}${unit ? `<small>${esc(unit)}</small>` : ''}</div><p class="say">${esc(say)}</p><p class="why">${esc(x.why)}</p><span class="go">See the dashboard →</span></a>`;
+const ans = {};
+const drawQs = () => { $('#qgrid').innerHTML = QS.map(x => ans[x.id] ? qCard(x, ...ans[x.id]) : qCard(x, '…', '', 'Loading the latest NASA data…')).join(''); };
+const sign = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
+const dget = n => fetch(`data/${n}.json`, {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.json(); });
+async function loadQuestions() {
+  drawQs();
+  const MON = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+  const jobs = {
+    temp: async () => { const g = await dget('gistemp'), a = g.annual.at(-1), top = [...g.annual].sort((x, y) => y[1] - x[1]);
+      const since = Math.min(...top.slice(0, 10).map(r => r[0]));
+      return [sign(a[1]), '°C', `Yes. ${a[0]} was ${a[1].toFixed(2)} °C warmer than the 1951–1980 average, and all ten hottest years on record came after ${since - 1}.`]; },
+    ast: async () => { const j = await dget('closeapproach'), now = Date.now();
+      const t = s => { const m = s.match(/(\d{4})-(\w{3})-(\d{2}) (\d{2}):(\d{2})/); return m ? Date.UTC(+m[1], MON[m[2]], +m[3], +m[4], +m[5]) : NaN; };
+      const next = j.rows.map(r => ({...r, t: t(r.date)})).filter(r => r.t >= now).sort((a, b) => a.ld - b.ld);
+      const c = next[0];
+      if (!/^\d/.test($('#sNeo').textContent)) { $('#sNeo').textContent = next.length; $('#sNeo').nextElementSibling.textContent = 'asteroid flybys closer than 20 Moon distances, next 60 days'; }
+      return [String(next.length), 'flybys', c ? `Over the next 60 days. The closest, ${c.name.replace(/[()]/g, '').trim()}, passes on ${new Date(c.t).toLocaleDateString([], {month: 'short', day: 'numeric', timeZone: 'UTC'})} at ${c.ld.toFixed(1)} times the Moon's distance. Every one passes clear of Earth.` : 'No close passes in the next 60 days.']; },
+    ev: async () => { const j = await getJSON('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=60', 4, 'eonet'); const ev = j.events || [];
+      const n = {}; ev.forEach(e => { const k = e.categories?.[0]?.title || 'Other'; n[k] = (n[k] || 0) + 1; });
+      const top = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${v} ${k.toLowerCase()}`);
+      return [String(ev.length), 'open events', `Active right now, including ${top.join(', ')}.`]; },
+    fire: async () => { const j = await dget('fireballs'), yr = Date.now() - 365 * 864e5;
+      const r = j.rows.filter(x => Date.parse(x.date.replace(' ', 'T') + 'Z') > yr);
+      return [String(r.length), 'in 12 months', `About one every ${Math.round(365 / Math.max(r.length, 1))} days was big enough for US sensors to record. Almost all burn up harmlessly.`]; },
+    exo: async () => { const j = await dget('exoplanets'), ix = j.cols.indexOf('pl_rade');
+      const rocky = j.rows.filter(r => r[ix] != null && r[ix] <= 1.6).length;
+      return [j.count.toLocaleString('en-US'), 'planets', `Confirmed so far. ${rocky.toLocaleString('en-US')} of them are close to Earth's size, small enough to likely be rocky.`]; },
+    sun: async () => { const j = await dget('donki');
+      if (!j.cme) return ['—', '', 'NASA\'s space-weather service is not responding right now. This answer fills in at the next hourly refresh.'];
+      const sp = j.cme.filter(r => r.speed), fast = Math.max(0, ...sp.map(r => r.speed)), kp = Math.max(0, ...(j.gst || []).map(r => r.kp));
+      return [String(j.cme.length), 'eruptions', `Coronal mass ejections in the last 90 days; the fastest left the Sun at ${Math.round(fast).toLocaleString('en-US')} km/s.${kp ? ` Strongest storm at Earth: Kp ${kp.toFixed(1)}.` : ''}`]; }
+  };
+  await Promise.all(Object.entries(jobs).map(([k, f]) => f().then(v => { ans[k] = v; drawQs(); }).catch(() => { ans[k] = ['—', '', 'This answer could not be loaded right now. It retries automatically.']; drawQs(); })));
+}
+
 /* ---------- boot + live refresh ---------- */
 function refreshKeyed() { loadAPOD(); loadEPIC(); loadNEO(); loadDONKI(); }
 function refreshOpen() { loadEONET(); }
 initMap();
 renderCatalog();
+loadQuestions();
 Promise.allSettled([loadEONET(), loadAPOD(), loadEPIC(), loadNEO(), loadDONKI(), loadPlanets(), loadTopics(), searchCMR(), loadImages(IMGQ[0])])
   .then(() => { $('#liveTxt').textContent = 'Live · updated ' + clock(new Date()); });
 setInterval(() => { refreshOpen(); $('#liveTxt').textContent = 'Live · updated ' + clock(new Date()); }, 5 * 6e4);
