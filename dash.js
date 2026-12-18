@@ -172,14 +172,22 @@ async function loadExo() {
 async function loadSW() {
   try {
     const j = await getData('donki');
+    if (!j.cme && !j.flr && !j.gst) {
+      $('#sFind').textContent = 'NASA\'s DONKI space-weather service is not responding right now. This dashboard fills in on its own at the next hourly refresh that reaches it.';
+      kpis('#sKpi', [['—', 'Coronal mass ejections'], ['—', 'Fastest eruption'], ['—', 'Solar flares'], ['—', 'Geomagnetic storms']]);
+      ['#sCme', '#sFlr'].forEach(id => { $(id).parentElement.innerHTML = '<p class="note">Waiting for DONKI. Checked every hour.</p>'; });
+      $('#sList').innerHTML = '<li class="note" style="display:block">Live event list from <a href="https://kauai.ccmc.gsfc.nasa.gov/DONKI/" target="_blank" rel="noopener" style="color:#8fb3ff">DONKI</a> will appear here.</li>';
+      return null;
+    }
     const cme = (j.cme || []).filter(r => r.t), flr = j.flr, gst = j.gst || [];
+    const stale = j.cme_stale || j.flr_stale || j.gst_stale;
     const speeds = cme.filter(r => r.speed);
     const fast = [...speeds].sort((a, b) => b.speed - a.speed)[0];
     const maxKp = gst.length ? Math.max(...gst.map(r => r.kp)) : null;
     const big = flr ? [...flr].filter(r => r.cls).sort((a, b) => b.cls.localeCompare(a.cls, 'en', {numeric: true})) : [];
     const rank = c => ({X: 3, M: 2, C: 1})[c?.[0]] || 0;
     big.sort((a, b) => rank(b.cls) - rank(a.cls) || parseFloat(b.cls.slice(1)) - parseFloat(a.cls.slice(1)));
-    $('#sFind').textContent = `${cme.length} coronal mass ejections left the Sun in the last 90 days` + (fast ? `; the fastest launched at ${fmt(fast.speed)} km/s on ${dshort(fast.t)}.` : '.') + (maxKp != null ? ` Strongest geomagnetic storm reached Kp ${fmt(maxKp, 1)}.` : '');
+    $('#sFind').textContent = `${cme.length} coronal mass ejections left the Sun in the last 90 days` + (fast ? `; the fastest launched at ${fmt(fast.speed)} km/s on ${dshort(fast.t)}.` : '.') + (maxKp != null ? ` Strongest geomagnetic storm reached Kp ${fmt(maxKp, 1)}.` : '') + (stale ? ' (Some figures are from the last successful refresh.)' : '');
     kpis('#sKpi', [
       [fmt(cme.length), 'Coronal mass ejections'],
       [fast ? fmt(fast.speed) : '—', 'Fastest eruption', 'km/s'],

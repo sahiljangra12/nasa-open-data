@@ -176,33 +176,38 @@ def _():
     return out
 
 
-# ---------- Astronomy Picture of the Day ----------
+# ---------- Astronomy Picture of the Day (science.nasa.gov RSS, no key needed) ----------
 @job("apod")
 def _():
+    import xml.etree.ElementTree as ET
+    clean = lambda t: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t or ""))).strip()
     try:
-        a = getj(f"https://api.nasa.gov/planetary/apod?api_key={KEY}&thumbs=true", timeout=40)
-        return {k: a.get(k) for k in ("title", "date", "explanation", "url", "hdurl", "media_type",
-                                      "thumbnail_url", "copyright")}
+        root = ET.fromstring(fetch("https://science.nasa.gov/feed/apod-basic/"))
+        ns = {"apod": "https://science.nasa.gov/apod/", "content": "http://purl.org/rss/1.0/modules/content/"}
+        it = root.find("channel/item")
+        g = lambda tag: (it.findtext(tag, default="", namespaces=ns) or "").strip()
+        hd = g("apod:hdurl")
+        body = g("content:encoded")
+        vid = re.search(r'<iframe[^>]+src="([^"]*(?:youtube|vimeo)[^"]*)"', body, re.I)
+        og = re.search(r'property="og:image" content="([^"]+)"', body)
+        exp = re.sub(r"^Explanation:\s*", "", clean(g("apod:explanation") or g("description")))
+        exp = re.split(r"\s*Tomorrow's picture:", exp)[0].strip()
+        pub = dt.datetime.strptime(g("pubDate")[:16], "%a, %d %b %Y").date() if g("pubDate") else TODAY
+        if vid:
+            media, url, thumb = "video", vid.group(1), html.unescape(og.group(1)) if og else None
+        else:
+            media = "image"
+            url = (hd.replace("/content/dam/", "/dynamicimage/assets/") + "?w=1600&fit=clip") if "/content/dam/" in hd else (html.unescape(og.group(1)) if og else hd)
+            thumb = None
+        if not url:
+            raise RuntimeError("no media in feed item")
+        return {"title": g("title"), "date": str(pub), "explanation": exp, "url": url, "hdurl": hd or url,
+                "media_type": media, "thumbnail_url": thumb, "copyright": clean(g("apod:copyright")) or None,
+                "page": g("link")}
     except Exception as ex:
-        print("apod api:", ex, "- reading apod.nasa.gov page instead")
-    base = "https://apod.nasa.gov/apod/"
-    p = fetch(base + "astropix.html")
-    title = re.search(r"<center>\s*<b>(.*?)</b>\s*<br>", p, re.S | re.I) or re.search(r"<title>\s*APOD:[^-]*-\s*(.*?)</title>", p, re.S | re.I)
-    img = re.search(r'<a href="(image/[^"]+)"', p, re.I)
-    small = re.search(r'<img[^>]+src="(image/[^"]+)"', p, re.I)
-    vid = re.search(r'<iframe[^>]+src="([^"]*(?:youtube|vimeo)[^"]*)"', p, re.I)
-    exp = re.search(r"<b>\s*Explanation:\s*</b>(.*?)(?:<p>\s*<center>|Tomorrow's picture)", p, re.S | re.I)
-    clean = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
-    if vid:
-        media, url, hd = "video", vid.group(1), None
-    elif not (img or small):
-        raise RuntimeError("no image or video found on APOD page")
-    else:
-        media, url = "image", base + (small or img).group(1)
-        hd = base + img.group(1) if img else url
-    return {"title": clean(title.group(1)) if title else "Astronomy Picture of the Day",
-            "date": str(TODAY), "explanation": clean(exp.group(1)) if exp else "",
-            "url": url, "hdurl": hd, "media_type": media, "thumbnail_url": None, "copyright": None}
+        print("apod rss:", ex, "- trying api.nasa.gov")
+    a = getj(f"https://api.nasa.gov/planetary/apod?api_key={KEY}&thumbs=true", timeout=40)
+    return {k: a.get(k) for k in ("title", "date", "explanation", "url", "hdurl", "media_type", "thumbnail_url", "copyright")}
 
 
 # ---------- legacy snapshot used by the home page ----------
