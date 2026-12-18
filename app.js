@@ -15,19 +15,25 @@ let KEY = 'DEMO_KEY';
 try { KEY = localStorage.getItem('nasaKey') || 'DEMO_KEY'; } catch {}
 
 /* fetch JSON with optional cache (minutes) so reloads don't spend the API quota */
-async function getJSON(url, ttl = 0, ck = url) {
+async function getJSON(url, ttl = 0, ck = String(url)) {
+  if (Array.isArray(url)) {
+    let last;
+    for (const u of url) { try { return await getJSON(u, ttl, ck); } catch (e) { last = e; } }
+    throw last;
+  }
   if (ttl) {
     try { const c = JSON.parse(localStorage.getItem('c:' + ck)); if (c && Date.now() - c.t < ttl * 6e4) return c.d; } catch {}
   }
-  const r = await fetch(url);
-  if (!r.ok) { const e = new Error(r.status === 429 ? 'rate' : 'HTTP ' + r.status); e.status = r.status; throw e; }
+  let r;
+  try { r = await fetch(url); } catch { const e = new Error(/api\.nasa\.gov/.test(url) ? 'rate' : 'net'); throw e; }
+  if (!r.ok) { const e = new Error(r.status === 429 || r.status === 403 ? 'rate' : 'HTTP ' + r.status); e.status = r.status; throw e; }
   const txt = await r.text();
   const d = txt.trim() ? JSON.parse(txt) : [];
   if (ttl) { try { localStorage.setItem('c:' + ck, JSON.stringify({t: Date.now(), d})); } catch {} }
   return d;
 }
 const errMsg = e => e && e.message === 'rate'
-  ? 'NASA\'s shared demo key hit its hourly limit. Add your free key in the APIs section below, or try again later.'
+  ? 'NASA\'s shared demo key is busy right now (it allows about 30 calls an hour). Add your free key in the APIs section below, or check back shortly.'
   : 'This feed did not answer just now. It will retry on the next refresh.';
 const stamp = k => document.querySelectorAll(`[data-upd="${k}"]`).forEach(el => el.textContent = 'Updated ' + clock(new Date()));
 const fail = (el, e) => { el.innerHTML = `<p class="err">${esc(errMsg(e))}</p>`; };
@@ -45,16 +51,21 @@ const nameOf = (id, fallback) => (CAT[id] || [fallback || id])[0];
 
 let map, base, evLayer;
 const LAYERS = [
-  {id:'modis', label:'True color · yesterday', layer:'MODIS_Terra_CorrectedReflectance_TrueColor', lvl:9, ext:'jpg', date:() => utcDay(1)},
-  {id:'viirs', label:'VIIRS · yesterday', layer:'VIIRS_SNPP_CorrectedReflectance_TrueColor', lvl:9, ext:'jpg', date:() => utcDay(1)},
-  {id:'night', label:'Night lights', layer:'VIIRS_Black_Marble', lvl:8, ext:'png', date:() => '2016-01-01'},
-  {id:'sst', label:'Sea temperature', layer:'GHRSST_L4_MUR_Sea_Surface_Temperature', lvl:7, ext:'png', date:() => utcDay(2)}
+  {id:'viirs', label:'True color · yesterday', layer:'VIIRS_NOAA20_CorrectedReflectance_TrueColor', lvl:9, ext:'jpg', day:1},
+  {id:'aqua', label:'MODIS Aqua · yesterday', layer:'MODIS_Aqua_CorrectedReflectance_TrueColor', lvl:9, ext:'jpg', day:1},
+  {id:'night', label:'Night lights', layer:'VIIRS_Black_Marble', lvl:8, ext:'png', fixed:'2016-01-01'},
+  {id:'sst', label:'Sea temperature', layer:'GHRSST_L4_MUR_Sea_Surface_Temperature', lvl:7, ext:'png', day:2}
 ];
-function setBase(l) {
+function setBase(l, back = 0) {
   if (base) map.removeLayer(base);
-  const url = `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${l.layer}/default/${l.date()}/GoogleMapsCompatible_Level${l.lvl}/{z}/{y}/{x}.${l.ext}`;
+  const date = l.fixed || utcDay(l.day + back);
+  const url = `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${l.layer}/default/${date}/GoogleMapsCompatible_Level${l.lvl}/{z}/{y}/{x}.${l.ext}`;
   base = L.tileLayer(url, {maxNativeZoom: l.lvl - 1, maxZoom: 9, attribution: 'Imagery: <a href="https://earthdata.nasa.gov/gibs">NASA GIBS</a>', bounds: [[-85.05,-180],[85.05,180]], noWrap: false}).addTo(map);
   base.bringToBack();
+  /* if a day's imagery isn't published yet, step back a day (up to 3) */
+  let bad = 0, good = 0;
+  base.on('tileload', () => good++);
+  base.on('tileerror', () => { if (++bad === 6 && !good && !l.fixed && back < 3) setBase(l, back + 1); });
   document.querySelectorAll('#layers button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === l.id));
 }
 function initMap() {
@@ -109,10 +120,16 @@ async function loadEONET() {
   } catch (e) { fail($('#eonetBars'), e); $('#eonetList').innerHTML = ''; }
 }
 
+/* ---------- snapshot written every 3 h by the repo's GitHub Action (same origin, no limits) ---------- */
+let SNAP = null;
+const snap = fetch('data/snapshot.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => SNAP = j).catch(() => null);
+
 /* ---------- APOD ---------- */
 async function loadAPOD() {
   try {
-    const j = await getJSON(`https://api.nasa.gov/planetary/apod?api_key=${KEY}&thumbs=true`, 60, 'apod' + ymd(new Date()));
+    let j;
+    try { j = await getJSON(`https://api.nasa.gov/planetary/apod?api_key=${KEY}&thumbs=true`, 60, 'apod' + ymd(new Date())); }
+    catch (e) { await snap; if (SNAP?.apod?.title) j = SNAP.apod; else throw e; }
     const m = $('#apodMedia');
     if (j.media_type === 'image') m.innerHTML = `<a href="${esc(j.hdurl || j.url)}" target="_blank" rel="noopener"><img src="${esc(j.url)}" alt="${esc(j.title)}"></a>`;
     else if (j.media_type === 'video' && /youtube|vimeo/.test(j.url)) m.innerHTML = `<iframe src="${esc(j.url)}" title="${esc(j.title)}" allowfullscreen loading="lazy"></iframe>`;
@@ -129,7 +146,7 @@ $('#apodMore').addEventListener('click', e => { const o = $('#apodText').classLi
 let epicTimer, epicImgs = [], epicIdx = 0, epicOn = !reduced;
 async function loadEPIC() {
   try {
-    const j = await getJSON(`https://api.nasa.gov/EPIC/api/natural?api_key=${KEY}`, 120, 'epic');
+    const j = await getJSON(['https://epic.gsfc.nasa.gov/api/natural', `https://api.nasa.gov/EPIC/api/natural?api_key=${KEY}`], 120, 'epic');
     if (!j.length) throw new Error('empty');
     epicImgs = j.map(x => {
       const [d, t] = x.date.split(' '), [Y,M,D] = d.split('-');
@@ -184,17 +201,21 @@ async function loadDONKI() {
     getJSON(`https://api.nasa.gov/DONKI/FLR?${q}`, 60, 'flr' + e),
     getJSON(`https://api.nasa.gov/DONKI/CME?${q}`, 60, 'cme' + e),
     getJSON(`https://api.nasa.gov/DONKI/GST?${q}`, 60, 'gst' + e)]);
-  if (f.status === 'rejected' && c.status === 'rejected') { fail($('#flareBars'), f.reason); return; }
-  const fl = f.value || [], cm = c.value || [], gs = g.value || [];
+  await snap;
+  const S = SNAP?.donki || {};
+  const pick = (res, k) => res.status === 'fulfilled' ? res.value : (S[k] || null);
+  const F = pick(f, 'flr'), C = pick(c, 'cme'), G = pick(g, 'gst');
+  if (!F && !C && !G) { fail($('#flareBars'), f.reason); return; }
+  const fl = F || [], cm = C || [], gs = G || [];
   const k = $('#dKpi').querySelectorAll('b');
-  k[0].textContent = f.value ? fmt(fl.length) : '—';
-  k[1].textContent = c.value ? fmt(cm.length) : '—';
-  k[2].textContent = g.value ? fmt(gs.length) : '—';
+  k[0].textContent = F ? fmt(fl.length) : '—';
+  k[1].textContent = C ? fmt(cm.length) : '—';
+  k[2].textContent = G ? fmt(gs.length) : '—';
   const cls = {X:0, M:0, C:0, B:0};
   fl.forEach(x => { const l = (x.classType || '')[0]; if (l in cls) cls[l]++; });
   const names = {X:'X-class (strongest)', M:'M-class (strong)', C:'C-class (moderate)', B:'B-class (weak)'};
   const mx = Math.max(...Object.values(cls), 1);
-  $('#flareBars').innerHTML = Object.entries(cls).filter(([l,n]) => n || l !== 'B').map(([l,n]) => `<div class="row"><span class="name">${names[l]}</span><span class="val">${n}</span><div class="track"><i style="width:${(n/mx*100).toFixed(1)}%;background:${l==='X'?'var(--red)':l==='M'?'#ff9f43':'var(--blue)'}"></i></div></div>`).join('');
+  $('#flareBars').innerHTML = !F ? '<p class="src" style="margin:0">Flare feed unavailable right now.</p>' : Object.entries(cls).filter(([l,n]) => n || l !== 'B').map(([l,n]) => `<div class="row"><span class="name">${names[l]}</span><span class="val">${n}</span><div class="track"><i style="width:${(n/mx*100).toFixed(1)}%;background:${l==='X'?'var(--red)':l==='M'?'#ff9f43':'var(--blue)'}"></i></div></div>`).join('');
   const items = [
     ...fl.map(x => ({t: x.peakTime || x.beginTime, txt: `${x.classType} solar flare${x.sourceLocation ? ' at ' + x.sourceLocation : ''}`, c: '#ff9f43', u: x.link})),
     ...cm.map(x => { const a = (x.cmeAnalyses || []).find(y => y.isMostAccurate) || x.cmeAnalyses?.[0];
@@ -208,9 +229,9 @@ async function loadDONKI() {
 /* ---------- Exoplanets ---------- */
 async function loadPlanets() {
   try {
-    const q = encodeURIComponent('select count(*) as n from pscomppars');
-    const j = await getJSON(`https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=${q}&format=json`, 720, 'planets');
-    $('#sPlanets').textContent = fmt(j[0].n);
+    await snap;
+    if (!SNAP?.exoplanets) throw new Error('none');
+    $('#sPlanets').textContent = fmt(SNAP.exoplanets);
   } catch { $('#sPlanets').innerHTML = '<a href="https://exoplanetarchive.ipac.caltech.edu" target="_blank" rel="noopener" style="font-size:18px">Open archive</a>'; }
 }
 
