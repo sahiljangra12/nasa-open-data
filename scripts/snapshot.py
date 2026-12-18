@@ -151,8 +151,13 @@ def _():
                 break
             except Exception as ex:
                 print(k, url[:40], ex)
-        if rows is None:
-            raise RuntimeError(f"{k} unavailable")
+        if rows is None:  # keep last good list for this feed only
+            rows = None
+            prev = load("donki") or {}
+            out[k.lower() + "_stale"] = True
+            if prev.get(k.lower()) is not None:
+                out[k.lower()] = prev[k.lower()]
+            continue
         if k == "FLR":
             out["flr"] = [{"t": r.get("peakTime") or r.get("beginTime"), "cls": r.get("classType"),
                            "loc": r.get("sourceLocation"), "link": r.get("link")} for r in rows]
@@ -182,14 +187,16 @@ def _():
         print("apod api:", ex, "- reading apod.nasa.gov page instead")
     base = "https://apod.nasa.gov/apod/"
     p = fetch(base + "astropix.html")
-    title = re.search(r"<center>\s*<b>(.*?)</b>", p, re.S | re.I)
+    title = re.search(r"<center>\s*<b>(.*?)</b>\s*<br>", p, re.S | re.I) or re.search(r"<title>\s*APOD:[^-]*-\s*(.*?)</title>", p, re.S | re.I)
     img = re.search(r'<a href="(image/[^"]+)"', p, re.I)
     small = re.search(r'<img[^>]+src="(image/[^"]+)"', p, re.I)
-    vid = re.search(r'<iframe[^>]+src="([^"]+)"', p, re.I)
-    exp = re.search(r"<b>\s*Explanation:\s*</b>(.*?)<p>\s*<center>", p, re.S | re.I)
+    vid = re.search(r'<iframe[^>]+src="([^"]*(?:youtube|vimeo)[^"]*)"', p, re.I)
+    exp = re.search(r"<b>\s*Explanation:\s*</b>(.*?)(?:<p>\s*<center>|Tomorrow's picture)", p, re.S | re.I)
     clean = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
     if vid:
         media, url, hd = "video", vid.group(1), None
+    elif not (img or small):
+        raise RuntimeError("no image or video found on APOD page")
     else:
         media, url = "image", base + (small or img).group(1)
         hd = base + img.group(1) if img else url

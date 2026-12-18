@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live dashboards · NASA Open Data Atlas</title>
+<meta name="description" content="Live dashboards built on NASA's main open datasets: global temperature, asteroid close approaches, fireballs, exoplanets, space weather and Earth events, refreshed every hour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:dark;--bg:#05070f;--bg2:#0a0f1d;--panel:#0d1426;--panel2:#111a30;--line:rgba(160,185,255,.12);--ink:#eaf0fb;--mute:#97a3bb;--blue:#4c86ff;--red:#fc3d21;--ok:#3ddc97;--amber:#ffb347;--r:18px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:128px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Saira,Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:1000;background:rgba(5,7,15,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Saira;font-weight:700;font-size:19px;white-space:nowrap}
+.top-links{display:flex;gap:4px;margin-left:auto}
+.top-links a{flex:none;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;padding:9px 12px;border-radius:10px}
+.top-links a:hover,.top-links a[aria-current]{color:var(--ink);background:var(--panel)}
+.tabs{display:flex;gap:6px;padding:8px 0 10px}
+.tabs a{flex:none;text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:#c3cde0;min-height:38px;display:inline-flex;align-items:center;gap:8px}
+.tabs a i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tabs a:hover{border-color:rgba(160,185,255,.35);color:var(--ink)}
+@media(max-width:560px){.top-links a.hide-s{display:none}.brand span{display:none}}
+</style>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="index.html" aria-label="NASA Open Data Atlas home">
+   <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0b3d91"/><ellipse cx="16" cy="16" rx="14" ry="5" fill="none" stroke="#fc3d21" stroke-width="2" transform="rotate(-25 16 16)"/><circle cx="16" cy="16" r="4.5" fill="#fff"/></svg>
+   <span>NASA Open Data Atlas</span>
+  </a>
+  <nav class="top-links" aria-label="Site">
+   <a href="index.html" class="hide-s">Home</a><a href="dashboards.html" aria-current="page">Dashboards</a><a href="index.html#catalog">Catalog</a>
+  </nav>
+ </div>
+ <div class="wrap"><nav class="tabs scroll" aria-label="Dashboards">
+  <a href="#climate" style="--c:#ff6b3d"><i></i>Global temperature</a>
+  <a href="#asteroids" style="--c:#4c86ff"><i></i>Asteroid flybys</a>
+  <a href="#fireballs" style="--c:#ffb347"><i></i>Fireballs</a>
+  <a href="#exoplanets" style="--c:#c69cff"><i></i>Exoplanets</a>
+  <a href="#spaceweather" style="--c:#ffd166"><i></i>Space weather</a>
+  <a href="#events" style="--c:#3ddc97"><i></i>Earth events</a>
+ </nav></div>
+</header>
+
+<style>
+.intro{padding-top:clamp(34px,5vw,56px);padding-bottom:10px}
+.intro h1{font-size:clamp(34px,5vw,52px);font-weight:700;max-width:900px}
+.intro p{color:#c3cde0;font-size:18px;max-width:720px;margin:14px 0 0}
+.fresh{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.fresh span{font-size:13px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;color:var(--mute);white-space:nowrap}
+.fresh b{color:var(--ink);font-weight:500}
+.fresh .ok::before,.fresh .old::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--ok);vertical-align:1px}
+.fresh .old::before{background:var(--amber)}
+</style>
+<div class="wrap intro">
+ <h1>Live dashboards on NASA's main datasets</h1>
+ <p>Six datasets, pulled from NASA's own archives every hour and drawn as charts you can explore. Hover or tap any point for its exact value.</p>
+ <div class="fresh" id="fresh"><span>Loading data…</span></div>
+</div>
+
+<style>
+.dash{padding:clamp(40px,6vw,72px) 0 8px}
+.dash-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:22px;padding-top:22px;border-top:1px solid var(--line)}
+.dash-h h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;display:flex;align-items:center;gap:12px}
+.dash-h h2::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.dash-h p{margin:8px 0 0;color:var(--mute);max-width:680px}
+.dash-h .finding{color:var(--ink);font-size:17px}
+.src{font-size:13px;color:var(--mute)}
+.src a{color:#8fb3ff}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-family:Saira;font-size:clamp(24px,2.8vw,32px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:13.5px;color:var(--mute);margin-top:4px;line-height:1.35}
+.kpi b small{font-size:.5em;color:var(--mute);font-weight:500;margin-left:3px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2vw,22px);display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:19px;font-weight:600}
+.card .sub{font-size:13.5px;color:var(--mute);margin-top:3px}
+.c8{grid-column:span 8}.c4{grid-column:span 4}.c6{grid-column:span 6}.c12{grid-column:span 12}.c7{grid-column:span 7}.c5{grid-column:span 5}
+@media(max-width:960px){.c8,.c4,.c6,.c7,.c5{grid-column:span 12}}
+.chart{position:relative;height:320px}
+.chart.tall{height:400px}
+.chart.short{height:240px}
+@media(max-width:600px){.chart{height:260px}.chart.tall{height:320px}}
+.stripes{height:46px;border-radius:10px;overflow:hidden;display:flex}
+.stripes i{flex:1;min-width:0}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}
+.ctl button{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 13px;font-size:13.5px;cursor:pointer;min-height:36px}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td a{color:#8fb3ff;text-decoration:none}
+.tblwrap{max-height:380px;overflow:auto}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 6px;background:rgba(252,61,33,.16);color:#ff8b73}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.list li:first-child{border-top:0}
+.list .d{color:var(--mute);font-size:13px;white-space:nowrap}
+.sw{width:10px;height:10px;border-radius:50%}
+.err{color:#ffb4a6;font-size:14.5px;margin:0}
+.map{height:420px;border-radius:12px;overflow:hidden;background:#02030a}
+@media(max-width:600px){.map{height:320px}}
+.leaflet-container{font:13px/1.4 Inter,sans-serif;background:#02030a}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0d1426;color:var(--ink);border:1px solid var(--line)}
+.leaflet-control-attribution{background:rgba(5,8,18,.7)!important;color:#aab!important}.leaflet-control-attribution a{color:#cdd!important}
+.leaflet-bar a{background:#0d1426;color:#fff;border-color:var(--line)}
+.note{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:600px){table{font-size:13.5px}.hide-s{display:none}}
+</style>
+
+<main class="wrap">
+
+<section class="dash" id="climate" style="--c:#ff6b3d">
+ <div class="dash-h"><div><h2>Global temperature</h2><p class="finding" id="tFind">Loading NASA's surface temperature record…</p></div>
+  <span class="src">NASA GISS <a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noopener">GISTEMP v4</a> · vs. 1951–1980 average</span></div>
+ <div class="kpis" id="tKpi"></div>
+ <div class="grid">
+  <div class="card c12"><div><h3>Every year since 1880, one stripe each</h3><div class="sub">Blue is cooler than the 1951–1980 average, red is warmer.</div></div><div class="stripes" id="tStripes" role="img" aria-label="Warming stripes"></div></div>
+  <div class="card c8"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h3>Annual anomaly, °C</h3><div class="sub">Yearly value and 10-year rolling mean</div></div><div class="ctl" id="tRange"><button type="button" data-r="1880" aria-pressed="true">1880–now</button><button type="button" data-r="1970" aria-pressed="false">Since 1970</button></div></div><div class="chart tall"><canvas id="tChart"></canvas></div></div>
+  <div class="card c4"><div><h3>Warmest years on record</h3><div class="sub">Complete calendar years</div></div><div class="chart tall"><canvas id="tTop"></canvas></div></div>
+  <div class="card c12"><div><h3>Last 36 months</h3><div class="sub">Monthly anomaly, °C</div></div><div class="chart short"><canvas id="tMonth"></canvas></div></div>
+ </div>
+</section>
+
+<section class="dash" id="asteroids" style="--c:#4c86ff">
+ <div class="dash-h"><div><h2>Asteroid flybys</h2><p class="finding" id="aFind">Loading JPL close-approach data…</p></div>
+  <span class="src">JPL CNEOS <a href="https://cneos.jpl.nasa.gov/ca/" target="_blank" rel="noopener">close approaches</a> · within 0.05 au (≈19.5 Moon distances)</span></div>
+ <div class="kpis" id="aKpi"></div>
+ <div class="grid">
+  <div class="card c7"><div><h3>Past 30 days and next 60</h3><div class="sub">Each dot is one pass. Lower is closer; bigger dots are bigger rocks.</div></div><div class="chart tall"><canvas id="aChart"></canvas></div></div>
+  <div class="card c5"><div><h3>Coming up</h3><div class="sub">Next close approaches</div></div><div class="tblwrap"><table><thead><tr><th>Object</th><th>Date (UTC)</th><th class="n">Moon dist.</th><th class="n hide-s">Size</th></tr></thead><tbody id="aTbl"></tbody></table></div><p class="note">Size marked ~ is estimated from brightness (H) at 14% reflectivity.</p></div>
+ </div>
+</section>
+
+<section class="dash" id="fireballs" style="--c:#ffb347">
+ <div class="dash-h"><div><h2>Fireballs</h2><p class="finding" id="fFind">Loading fireball reports…</p></div>
+  <span class="src">JPL CNEOS <a href="https://cneos.jpl.nasa.gov/fireballs/" target="_blank" rel="noopener">fireball data</a> · bright meteors seen by US government sensors</span></div>
+ <div class="kpis" id="fKpi"></div>
+ <div class="grid">
+  <div class="card c8"><div><h3>Where they exploded</h3><div class="sub">Circle size shows impact energy. Base map: NASA Black Marble night lights.</div></div><div class="map" id="fMap" role="img" aria-label="World map of fireball locations"></div></div>
+  <div class="card c4"><div><h3>Reports per year</h3><div class="sub">With a known location</div></div><div class="chart tall"><canvas id="fYear"></canvas></div></div>
+ </div>
+</section>
+
+<section class="dash" id="exoplanets" style="--c:#c69cff">
+ <div class="dash-h"><div><h2>Exoplanets</h2><p class="finding" id="xFind">Loading the Exoplanet Archive…</p></div>
+  <span class="src">NASA <a href="https://exoplanetarchive.ipac.caltech.edu" target="_blank" rel="noopener">Exoplanet Archive</a> · Planetary Systems Composite table</span></div>
+ <div class="kpis" id="xKpi"></div>
+ <div class="grid">
+  <div class="card c7"><div><h3>Discoveries per year, by method</h3><div class="sub">Stacked by how the planet was found</div></div><div class="chart tall"><canvas id="xYear"></canvas></div></div>
+  <div class="card c5"><div><h3>Size vs. orbit</h3><div class="sub">Radius (Earth = 1) against orbital period, log scales</div></div><div class="chart tall"><canvas id="xScatter"></canvas></div></div>
+ </div>
+</section>
+
+<section class="dash" id="spaceweather" style="--c:#ffd166">
+ <div class="dash-h"><div><h2>Space weather</h2><p class="finding" id="sFind">Loading DONKI…</p></div>
+  <span class="src">NASA CCMC <a href="https://kauai.ccmc.gsfc.nasa.gov/DONKI/" target="_blank" rel="noopener">DONKI</a> · last 90 days</span></div>
+ <div class="kpis" id="sKpi"></div>
+ <div class="grid">
+  <div class="card c8"><div><h3>Coronal mass ejections</h3><div class="sub">Launch speed of each eruption from the Sun, km/s</div></div><div class="chart"><canvas id="sCme"></canvas></div></div>
+  <div class="card c4"><div><h3>Solar flares by class</h3><div class="sub">X strongest, then M, C</div></div><div class="chart"><canvas id="sFlr"></canvas></div></div>
+  <div class="card c12"><div><h3>Strongest recent events</h3></div><ul class="list" id="sList"></ul></div>
+ </div>
+</section>
+
+<section class="dash" id="events" style="--c:#3ddc97">
+ <div class="dash-h"><div><h2>Earth events</h2><p class="finding" id="eFind">Loading EONET (live)…</p></div>
+  <span class="src">NASA <a href="https://eonet.gsfc.nasa.gov" target="_blank" rel="noopener">EONET</a> · last 12 months, fetched live in your browser</span></div>
+ <div class="kpis" id="eKpi"></div>
+ <div class="grid">
+  <div class="card c8"><div><h3>Events per month, by type</h3><div class="sub">By the month each event was first observed</div></div><div class="chart tall"><canvas id="eMonth"></canvas></div></div>
+  <div class="card c4"><div><h3>Open right now</h3><div class="sub">Still active</div></div><div class="chart tall"><canvas id="eOpen"></canvas></div></div>
+ </div>
+</section>
+
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mute);font-size:14px;margin-top:70px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+footer a{color:#c3cde0}
+</style>
+<footer>
+ <div class="wrap">
+  <span>Built by <a href="https://sahiljangra12.github.io">Sahil Lab</a>. Data from NASA and JPL public archives; not an official NASA site.</span>
+  <span>Refreshed hourly by a GitHub Action · <a href="https://github.com/sahiljangra12/nasa-open-data">Source</a></span>
+ </div>
+</footer>
+
+<script src="vendor/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="dash.js?v=1"></script>
+</body>
+</html>
