@@ -182,7 +182,7 @@ async function loadNEO() {
       return {name: a.name.replace(/[()]/g, '').trim(), url: a.nasa_jpl_url, haz: a.is_potentially_hazardous_asteroid,
         dia: a.estimated_diameter?.meters?.estimated_diameter_max, lunar: +c.miss_distance?.lunar, kmh: +c.relative_velocity?.kilometers_per_hour};
     }).filter(a => a.lunar > 0).sort((a,b) => a.lunar - b.lunar);
-    $('#sNeo').textContent = fmt(list.length);
+
     const k = $('#neoKpi').querySelectorAll('b');
     k[0].textContent = fmt(list.length);
     k[1].textContent = fmt(list.filter(a => a.haz).length);
