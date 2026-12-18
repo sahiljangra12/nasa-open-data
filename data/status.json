@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-18T08:55Z",
+ "updated": "2026-12-18T09:03Z",
  "status": {
   "gistemp": "ok",
   "closeapproach": "ok",
   "fireballs": "ok",
   "exoplanets": "ok",
   "donki": "ok",
-  "apod": "error: RuntimeError: no image or video found on APOD page"
+  "apod": "ok"
  }
 }
