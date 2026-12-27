@@ -22,7 +22,9 @@ jobs:
           ffmpeg -y -loglevel error -ss 41 -i tmp/earth.mp4 -frames:v 1 -vf "scale=1600:-2" -q:v 4 media/earth-orbit.jpg
           img(){ get "$1" tmp/in.jpg; ffmpeg -y -loglevel error -i tmp/in.jpg -vf "scale='min(1800,iw)':-2" -q:v 4 "media/$2.jpg"; ffmpeg -y -loglevel error -i tmp/in.jpg -vf "scale='min(820,iw)':-2" -q:v 5 "media/$2-sm.jpg"; }
           img "$A/image/PIA18033/PIA18033~large.jpg" blue-marble
-          img "$A/image/2019-02-25_regolith_image_compilation/2019-02-25_regolith_image_compilation~large.jpg" bennu
+          get "$A/image/2019-02-25_regolith_image_compilation/2019-02-25_regolith_image_compilation~orig.jpg" tmp/b.jpg
+          ffmpeg -y -loglevel error -i tmp/b.jpg -vf "crop=4200:1780:0:0,scale=2000:-2" -q:v 4 media/bennu.jpg
+          ffmpeg -y -loglevel error -i tmp/b.jpg -vf "crop=1780:1780:900:0,scale=900:-2" -q:v 5 media/bennu-sm.jpg
           img "$A/image/NHQ202108110003/NHQ202108110003~large.jpg" perseid
           img "$A/image/PIA21751/PIA21751~orig.jpg" trappist
           img "$A/image/GSFC_20171208_Archive_e001593/GSFC_20171208_Archive_e001593~orig.jpg" city-lights

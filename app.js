@@ -71,7 +71,7 @@ function setBase(l, back = 0) {
 function initMap() {
   if (!window.L) { $('#map').innerHTML = '<p class="err" style="padding:20px">Map library did not load.</p>'; return; }
   const small = innerWidth < 700;
-  map = L.map('map', {worldCopyJump: true, minZoom: 1, zoomControl: false, attributionControl: true, scrollWheelZoom: false})
+  map = L.map('map', {worldCopyJump: true, minZoom: 1, zoomControl: false, attributionControl: true, scrollWheelZoom: false, dragging: !small, tap: false})
     .setView([20, small ? -20 : 0], small ? 1 : 2);
   $('#layers').innerHTML = LAYERS.map(l => `<button type="button" data-id="${l.id}">${esc(l.label)}</button>`).join('');
   $('#layers').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setBase(LAYERS.find(l => l.id === b.dataset.id)); });
@@ -167,7 +167,7 @@ function showEpic() {
 function startEpic() {
   clearInterval(epicTimer);
   if (epicOn && epicImgs.length > 1) epicTimer = setInterval(() => { epicIdx = (epicIdx + 1) % epicImgs.length; showEpic(); }, 1100);
-  $('#epicPlay').textContent = epicOn ? 'Pause spin' : 'Play spin';
+  $('#epicPlay').textContent = epicOn ? 'Pause' : 'Play';
   $('#epicPlay').setAttribute('aria-pressed', epicOn);
 }
 $('#epicPlay').addEventListener('click', () => { epicOn = !epicOn; startEpic(); });
@@ -446,7 +446,7 @@ const HOW = `  <div class="how-tile tile reveal-skip">
    <div><b>3 · Use it</b><h4>Read it, then go deeper</h4><p>Each answer links to a dashboard, and each dashboard links to the original dataset you can download and cite.</p></div>
   </div>`;
 const qCard = x => `<a class="q ${x.w || ''}" id="q-${x.id}" style="--c:${x.c}" href="${x.link}"><h3>${esc(x.q)}</h3><div class="ans">…</div><div class="viz"></div><p class="say">Loading the latest NASA data…</p><p class="why">${esc(x.why)}</p><span class="go">See the dashboard →</span></a>`;
-const drawQs = () => { $('#qgrid').innerHTML = QS.map(qCard).join('') + HOW; };
+const drawQs = () => { const g = $('#qgrid'); if (g) g.innerHTML = QS.map(qCard).join('') + HOW; };
 const setQ = (id, a, unit, say, viz = '') => { const el = document.getElementById('q-' + id); if (!el) return;
   el.querySelector('.ans').innerHTML = `${esc(a)}${unit ? `<small>${esc(unit)}</small>` : ''}`;
   el.querySelector('.say').textContent = say; const v = el.querySelector('.viz'); v.className = 'viz' + (viz.startsWith('<i') ? ' stripes' : ''); v.innerHTML = viz; };
@@ -467,9 +467,9 @@ async function loadQuestions() {
       const t = s => { const m = s.match(/(\d{4})-(\w{3})-(\d{2}) (\d{2}):(\d{2})/); return m ? Date.UTC(+m[1], MON[m[2]], +m[3], +m[4], +m[5]) : NaN; };
       const next = j.rows.map(r => ({...r, t: t(r.date)})).filter(r => r.t >= now).sort((a, b) => a.ld - b.ld);
       const c = next[0];
-      if (!/^\d/.test($('#sNeo').textContent)) { $('#sNeo').textContent = next.length; $('#sNeo').nextElementSibling.textContent = 'asteroid flybys closer than 20 Moon distances, next 60 days'; }
+      $('#sNeo').textContent = next.length;
       const t0 = now - 30 * 864e5, t1 = now + 60 * 864e5, all = j.rows.map(r => ({...r, t: t(r.date)})).filter(r => !isNaN(r.t));
-      const dots = `<svg viewBox="0 0 300 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><line x1="${((now - t0) / (t1 - t0) * 300).toFixed(1)}" x2="${((now - t0) / (t1 - t0) * 300).toFixed(1)}" y1="0" y2="40" stroke="#fc3d21" stroke-width="1" stroke-dasharray="3 3"/>${all.map(r => `<circle cx="${((r.t - t0) / (t1 - t0) * 300).toFixed(2)}" cy="${(3 + r.ld / 20 * 34).toFixed(2)}" r="1.6" fill="${r.t >= now ? '#8fb3ff' : 'rgba(170,182,204,.55)'}"/>`).join('')}</svg>`;
+      const dots = `<svg viewBox="0 0 300 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><line x1="${((now - t0) / (t1 - t0) * 300).toFixed(1)}" x2="${((now - t0) / (t1 - t0) * 300).toFixed(1)}" y1="0" y2="40" stroke="#fc3d21" stroke-width="1" stroke-dasharray="3 3"/>${all.map(r => `<circle cx="${((r.t - t0) / (t1 - t0) * 300).toFixed(2)}" cy="${(3 + r.ld / 20 * 34).toFixed(2)}" r="1.6" fill="${r.t >= now ? '#ffffff' : 'rgba(255,255,255,.32)'}"/>`).join('')}</svg>`;
       return [String(next.length), 'flybys', c ? `Over the next 60 days. The closest, ${c.name.replace(/[()]/g, '').trim()}, passes on ${new Date(c.t).toLocaleDateString([], {month: 'short', day: 'numeric', timeZone: 'UTC'})} at ${c.ld.toFixed(1)} times the Moon's distance. Every one passes clear of Earth.` : 'No close passes in the next 60 days.', dots]; },
     ev: async () => { const j = await getJSON('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=60', 4, 'eonet'); const ev = j.events || [];
       const n = {}; ev.forEach(e => { const k = e.categories?.[0]?.title || 'Other'; n[k] = (n[k] || 0) + 1; });
@@ -480,28 +480,30 @@ async function loadQuestions() {
     fire: async () => { const j = await dget('fireballs'), yr = Date.now() - 365 * 864e5;
       const r = j.rows.filter(x => Date.parse(x.date.replace(' ', 'T') + 'Z') > yr);
       const yN = new Date().getUTCFullYear(), per = Array.from({length: 20}, (_, i) => j.rows.filter(x => +x.date.slice(0, 4) === yN - 19 + i).length);
-      return [String(r.length), 'in 12 months', `About one every ${Math.round(365 / Math.max(r.length, 1))} days was big enough for US sensors to record. Almost all burn up harmlessly.`, bars(per, '#ffb347')]; },
+      return [String(r.length), 'in 12 months', `About one every ${Math.round(365 / Math.max(r.length, 1))} days was big enough for US sensors to record. Almost all burn up harmlessly.`, bars(per, '#ffffff')]; },
     exo: async () => { const j = await dget('exoplanets'), ix = j.cols.indexOf('pl_rade');
       const rocky = j.rows.filter(r => r[ix] != null && r[ix] <= 1.6).length;
       const yi = j.cols.indexOf('disc_year'), yN = new Date().getUTCFullYear(), per = Array.from({length: 25}, (_, i) => j.rows.filter(r => r[yi] === yN - 24 + i).length);
-      return [j.count.toLocaleString('en-US'), 'planets', `Confirmed so far. ${rocky.toLocaleString('en-US')} of them are close to Earth's size, small enough to likely be rocky.`, bars(per, '#c69cff')]; },
+      return [j.count.toLocaleString('en-US'), 'planets', `Confirmed so far. ${rocky.toLocaleString('en-US')} of them are close to Earth's size, small enough to likely be rocky.`, bars(per, '#ffffff')]; },
     sun: async () => { const j = await dget('donki');
       if (!j.cme) return ['—', '', 'NASA\'s space-weather service is not responding right now. This answer fills in at the next hourly refresh.'];
       const sp = j.cme.filter(r => r.speed), fast = Math.max(0, ...sp.map(r => r.speed)), kp = Math.max(0, ...(j.gst || []).map(r => r.kp));
-      return [String(j.cme.length), 'eruptions', `Coronal mass ejections in the last 90 days; the fastest left the Sun at ${Math.round(fast).toLocaleString('en-US')} km/s.${kp ? ` Strongest storm at Earth: Kp ${kp.toFixed(1)}.` : ''}`]; }
+      const wk = Array.from({length: 13}, (_, i) => j.cme.filter(r => { const d = (Date.now() - Date.parse(r.t)) / 6048e5; return d >= 12 - i && d < 13 - i; }).length);
+      return [String(j.cme.length), 'eruptions', `Coronal mass ejections in the last 90 days; the fastest left the Sun at ${Math.round(fast).toLocaleString('en-US')} km/s.${kp ? ` Strongest storm at Earth: Kp ${kp.toFixed(1)}.` : ''}`, bars(wk, '#ffffff')]; }
   };
   await Promise.all(Object.entries(jobs).map(([k, f]) => f().then(v => setQ(k, ...v)).catch(e => { console.warn('q', k, e); setQ(k, '—', '', 'This answer could not be loaded right now. It retries automatically.'); })));
 }
 
 /* ---------- boot + live refresh ---------- */
-function refreshKeyed() { loadAPOD(); loadEPIC(); loadNEO(); loadDONKI(); }
+const has = id => !!document.getElementById(id);
+function refreshKeyed() { loadAPOD(); loadEPIC(); if (has('neoRows')) loadNEO(); if (has('flareBars')) loadDONKI(); }
 function refreshOpen() { loadEONET(); }
 initMap();
 renderCatalog();
 loadQuestions();
-Promise.allSettled([loadEONET(), loadAPOD(), loadEPIC(), loadNEO(), loadDONKI(), loadPlanets(), loadTopics(), searchCMR(), loadImages(IMGQ[0])])
+Promise.allSettled([loadEONET(), loadAPOD(), loadEPIC(), has('neoRows') ? loadNEO() : 0, has('flareBars') ? loadDONKI() : 0, loadPlanets(), loadTopics(), searchCMR(), loadImages(IMGQ[0])])
   .then(() => { $('#liveTxt').textContent = 'Live · updated ' + clock(new Date()); });
 setInterval(() => { refreshOpen(); $('#liveTxt').textContent = 'Live · updated ' + clock(new Date()); }, 5 * 6e4);
 setInterval(refreshKeyed, 30 * 6e4);
-$('#refreshPill').textContent = 'Events every 5 min · others every 30 min';
+
 }
