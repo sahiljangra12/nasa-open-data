@@ -78,6 +78,7 @@ button,input{font:inherit;color:inherit}
   .stat{padding:16px var(--pad);border-left:0;border-top:1px solid var(--line)}
   .stat:nth-child(even){border-left:1px solid var(--line)}
   .stat:nth-child(-n+2){border-top:0}
+  .stat:first-child{padding-left:var(--pad)}
   .hero .ctas .btn{flex:1 1 100%}
 }
 
@@ -107,7 +108,7 @@ button,input{font:inherit;color:inherit}
   .chapter::before,.chapter.right::before{background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.1) min(48vw,260px),#000 min(92vw,520px))}
   .chapter.right .qtext{margin-left:0}
   .qtext{padding:0 0 64px;max-width:none}
-  .credit{top:calc(min(92vw,520px) - 28px);bottom:auto}
+  .credit{top:70px;bottom:auto;max-width:60%;text-align:right;text-shadow:0 1px 6px #000}
 }
 
 /* ---------- live sun / live earth (product-style centrepieces) ---------- */
