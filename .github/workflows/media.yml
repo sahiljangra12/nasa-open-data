@@ -1,0 +1,33 @@
+name: Fetch NASA media
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Download and compress
+        run: |
+          set -e
+          mkdir -p media tmp
+          A="https://images-assets.nasa.gov"
+          get(){ curl -sSL --retry 3 -o "$2" "$1"; }
+          # Earth from the ISS, 4K Earth Views (NASA JSC, public domain)
+          get "$A/video/jsc2021m000138_4K_Earth_Views_Extended_Cut_for_Earth_Day_%202021_210422-4KMP4/jsc2021m000138_4K_Earth_Views_Extended_Cut_for_Earth_Day_%202021_210422-4KMP4~medium.mp4" tmp/earth.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 tmp/earth.mp4
+          ffmpeg -y -loglevel error -ss 40 -t 16 -i tmp/earth.mp4 -an -vf "scale=1600:-2,fps=30" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart media/earth-orbit.mp4
+          ffmpeg -y -loglevel error -ss 40 -t 16 -i tmp/earth.mp4 -an -vf "scale=854:-2,fps=30" -c:v libx264 -preset slow -crf 29 -pix_fmt yuv420p -movflags +faststart media/earth-orbit-sm.mp4
+          ffmpeg -y -loglevel error -ss 41 -i tmp/earth.mp4 -frames:v 1 -vf "scale=1600:-2" -q:v 4 media/earth-orbit.jpg
+          img(){ get "$1" tmp/in.jpg; ffmpeg -y -loglevel error -i tmp/in.jpg -vf "scale='min(1800,iw)':-2" -q:v 4 "media/$2.jpg"; ffmpeg -y -loglevel error -i tmp/in.jpg -vf "scale='min(820,iw)':-2" -q:v 5 "media/$2-sm.jpg"; }
+          img "$A/image/PIA18033/PIA18033~large.jpg" blue-marble
+          img "$A/image/2019-02-25_regolith_image_compilation/2019-02-25_regolith_image_compilation~large.jpg" bennu
+          img "$A/image/NHQ202108110003/NHQ202108110003~large.jpg" perseid
+          img "$A/image/PIA21751/PIA21751~orig.jpg" trappist
+          img "$A/image/GSFC_20171208_Archive_e001593/GSFC_20171208_Archive_e001593~orig.jpg" city-lights
+          ls -la media
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add media && git commit -m "Add NASA media" && git push
