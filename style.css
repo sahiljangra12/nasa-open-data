@@ -47,7 +47,20 @@ button,input{font:inherit;color:inherit}
 .burger i{position:absolute;left:12px;right:12px;height:1.5px;background:#fff;transition:transform .3s,top .3s,opacity .2s}
 .burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:26px}
 .nav.open .burger i:nth-child(1){top:21.5px;transform:rotate(45deg)}.nav.open .burger i:nth-child(2){top:21.5px;transform:rotate(-45deg)}
+/* the search icon and the field it opens into */
+.seek{order:2;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#d2d2d7;cursor:pointer}
+.seek:hover,.seek[aria-expanded=true]{color:#fff;background:rgba(255,255,255,.12)}
+.seekbar{position:absolute;top:68px;right:calc(max(0px,(100vw - var(--max))/2) + var(--pad));width:min(520px,calc(100vw - 2*var(--pad)));display:flex;align-items:center;gap:8px;height:56px;padding:0 6px 0 18px;border:1px solid var(--line2);border-radius:999px;background:#16171a;color:#d2d2d7}
+.seekbar[hidden]{display:none}
+.seekbar svg{flex:none}
+.seekbar input{flex:1;min-width:0;height:100%;border:0;background:none;color:#fff;font:inherit;font-size:16px;outline:0}
+.seekbar input::-webkit-search-cancel-button{display:none}
+.seekbar:focus-within{border-color:#fff}
+.seekbar button{flex:none;min-height:44px;border:0;border-radius:999px;cursor:pointer;font:inherit}
+.seekbar button[type=submit]{padding:0 18px;background:#fff;color:#000;font-weight:600;font-size:15px}
+.seekbar button[type=button]{width:40px;background:none;color:#d2d2d7;font-size:24px;line-height:1}
 @media(max-width:860px){
+  .seek{order:0;margin-left:auto}.seek+.burger{margin-left:0}
   .burger{display:block}
   .nav nav{position:fixed;inset:60px 0 auto;flex-direction:column;gap:0;margin:0;padding:8px var(--pad) 28px;background:rgba(0,0,0,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
   .nav.open nav{opacity:1;visibility:visible;transform:none}
