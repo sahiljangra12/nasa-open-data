@@ -1,0 +1,5 @@
+pytest>=8
+numpy
+pandas
+scipy
+statsmodels

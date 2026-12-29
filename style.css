@@ -133,7 +133,7 @@ button,input{font:inherit;color:inherit}
 .sun-orb{box-shadow:0 0 120px 10px rgba(255,170,60,.18)}
 .earth-orb{box-shadow:0 0 120px 6px rgba(80,150,255,.18)}
 .sun-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;text-align:left}
-.sun-split .orb{margin:0 auto}
+.sun-split .orb{margin:0 auto;max-width:100%}
 .sun-split .qtext{padding:0}
 @media(max-width:860px){.sun-split{grid-template-columns:minmax(0,1fr)}.sun-split .orb{width:min(420px,78vw)}}
 .cap{font-size:14px;color:var(--mute)}

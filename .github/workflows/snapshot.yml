@@ -1,23 +1,43 @@
 name: Refresh NASA data
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 * * * *"   # GitHub often runs this late or skips runs; the site shows the real check times
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Datasets to refresh, space separated (blank = all that are due)"
+        default: ""
+      force:
+        description: "Download even if not due"
+        type: boolean
+        default: false
 permissions:
   contents: write
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/snapshot.py
+      - name: Collect, validate and write data
+        run: python scripts/snapshot.py
         env:
           NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
-      - run: |
+          ATLAS_ONLY: ${{ inputs.only }}
+          ATLAS_FORCE: ${{ inputs.force }}
+      - name: Publish
+        if: always()   # after a total outage the status files still say so; the data files are untouched
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"
           git add data/
-          git diff --cached --quiet || (git commit -m "Refresh NASA snapshot" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh NASA snapshot"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase --autostash; sleep $((i * 5)); done
+          exit 1

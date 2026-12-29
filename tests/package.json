@@ -1,0 +1,1 @@
+{"name":"nasa-atlas-tests","private":true,"description":"Test tools only; the site itself has no build step.","dependencies":{"axe-core":"^4.10.0","leaflet":"1.9.4","playwright":"1.63.0"}}

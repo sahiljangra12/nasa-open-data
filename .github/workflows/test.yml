@@ -1,0 +1,29 @@
+name: Tests
+on:
+  push:
+    branches: [main, "upgrade/**"]
+    paths-ignore: ["data/**", "media/**", "**.md"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: tests/requirements.txt}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -r tests/requirements.txt
+      - run: npm install --prefix tests --no-audit --no-fund
+      - run: node --test tests/js/*.test.js
+      - run: python -m pytest -q tests/py
+      - run: npx --prefix tests playwright install --with-deps chromium
+      - run: python tests/e2e/build_site.py . /tmp/site
+      - run: node tests/e2e/run.mjs /tmp/site

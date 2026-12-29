@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live dashboards · NASA Open Data Atlas</title>
-<meta name="description" content="Live dashboards built on NASA's main open datasets: global temperature, asteroid close approaches, fireballs, exoplanets, space weather and Earth events, refreshed every hour.">
+<meta name="description" content="Live dashboards built on NASA's main open datasets: global temperature, asteroid close approaches, fireballs, exoplanets, space weather and Earth events, refreshed several times a day, with sources, methods and downloads.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css?v=4">
 <style>
 :root{color-scheme:dark;--bg:#000;--bg2:#0a0a0b;--panel:#111113;--panel2:#18181b;--line:rgba(255,255,255,.13);--ink:#f5f5f7;--mute:#a1a1a6;--blue:#2997ff;--red:#fc3d21;--ok:#30d158;--amber:#ffb347;--r:18px}
 *{box-sizing:border-box;min-width:0}
@@ -65,11 +65,13 @@ button,input,select{font:inherit;color:inherit}
 .fresh b{color:var(--ink);font-weight:500}
 .fresh .ok::before,.fresh .old::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--ok);vertical-align:1px}
 .fresh .old::before{background:var(--amber)}
+.fresh .bad::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--red);vertical-align:1px}
+@media(max-width:600px){.fresh span{white-space:normal}}
 </style>
 <div class="wrap intro">
  <h1>Live dashboards on NASA's main datasets</h1>
- <p>Each dashboard answers one big question with NASA's own data: what is happening, why it matters, and where to get the raw numbers. Data refreshes every hour; hover or tap any point for its exact value.</p>
- <div class="fresh" id="fresh"><span>Loading data…</span></div>
+ <p>Each dashboard answers one big question with NASA's own data: what is happening, why it matters, and where to get the raw numbers. Each source is checked several times a day, and the labels below show when. Hover or tap any point for its exact value.</p>
+ <div class="fresh" id="fresh" role="status" aria-live="off"><span>Loading data…</span></div>
 </div>
 
 <style>
@@ -96,6 +98,7 @@ button,input,select{font:inherit;color:inherit}
 .c8{grid-column:span 8}.c4{grid-column:span 4}.c6{grid-column:span 6}.c12{grid-column:span 12}.c7{grid-column:span 7}.c5{grid-column:span 5}
 @media(max-width:960px){.c8,.c4,.c6,.c7,.c5{grid-column:span 12}}
 .chart{position:relative;height:320px}
+.chart canvas{max-width:100%}
 .chart.tall{height:400px}
 .chart.short{height:240px}
 @media(max-width:600px){.chart{height:260px}.chart.tall{height:320px}}
@@ -125,6 +128,21 @@ td a{color:#8fb3ff;text-decoration:none}
 .leaflet-bar a{background:#0d1426;color:#fff;border-color:var(--line)}
 .note{font-size:13px;color:var(--mute);margin:0}
 @media(max-width:600px){table{font-size:13.5px}.hide-s{display:none}}
+.note[hidden],.ctl [hidden]{display:none}
+.note a{color:#8fb3ff}.note b{color:var(--ink);font-weight:600}
+.lab{padding-block:0}
+.lab summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;list-style:none}
+.lab summary::-webkit-details-marker{display:none}
+.lab summary::before{content:"+";color:var(--c);font-size:20px;width:14px;line-height:1}
+.lab details[open]>summary::before{content:"−"}
+.lab-in{display:flex;flex-direction:column;gap:14px;padding-bottom:18px}
+.lab select{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 13px;font-size:13.5px;min-height:36px;max-width:100%}
+.lab .get{margin:0;font-size:13.5px}.lab .get a{color:#8fb3ff}
+.lab .tbl2 summary{font-size:14px;min-height:40px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px 24px;margin:0;font-size:13.5px}
+.facts dt{color:var(--mute);font-size:12.5px}.facts dd{margin:2px 0 0;overflow-wrap:anywhere}
+.scale{display:inline-flex;align-items:center;gap:5px;margin-right:12px;white-space:nowrap}.scale svg{flex:none}
+.cardtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </style>
 
 <main class="wrap">
@@ -135,29 +153,29 @@ td a{color:#8fb3ff;text-decoration:none}
  <div class="kpis" id="tKpi"></div>
  <div class="grid">
   <div class="card c12"><div><h3>Every year since 1880, one stripe each</h3><div class="sub">Blue is cooler than the 1951–1980 average, red is warmer.</div></div><div class="stripes" id="tStripes" role="img" aria-label="Warming stripes"></div></div>
-  <div class="card c8"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h3>Annual anomaly, °C</h3><div class="sub">Yearly value and 10-year rolling mean</div></div><div class="ctl" id="tRange"><button type="button" data-r="1880" aria-pressed="true">1880–now</button><button type="button" data-r="1970" aria-pressed="false">Since 1970</button></div></div><div class="chart tall"><canvas id="tChart"></canvas></div></div>
-  <div class="card c4"><div><h3>Warmest years on record</h3><div class="sub">Complete calendar years</div></div><div class="chart tall"><canvas id="tTop"></canvas></div></div>
-  <div class="card c12"><div><h3>Last 36 months</h3><div class="sub">Monthly anomaly, °C</div></div><div class="chart short"><canvas id="tMonth"></canvas></div></div>
+  <div class="card c8"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h3>Annual anomaly, °C</h3><div class="sub">Yearly value (bars) and trailing 10-year mean (line, smoothed)</div></div><div class="ctl" id="tRange"><button type="button" data-r="1880" aria-pressed="true">1880–now</button><button type="button" data-r="1970" aria-pressed="false">Since 1970</button><button type="button" data-r="30" aria-pressed="false">Last 30 years</button></div></div><div class="chart tall"><canvas id="tChart"></canvas></div><p class="note" id="tTrend" hidden></p></div>
+  <div class="card c4"><div><h3>Warmest years on record</h3><div class="sub">Complete calendar years only; = marks a tie</div></div><div class="chart tall"><canvas id="tTop"></canvas></div></div>
+  <div class="card c12"><div><h3>Last 36 months</h3><div class="sub">Monthly anomaly, °C. NASA revises recent months as late reports arrive.</div></div><div class="chart short"><canvas id="tMonth"></canvas></div></div>
  </div>
 </section>
 
 <section class="dash" id="asteroids" style="--c:#4c86ff">
- <div class="dash-h"><div><h2>Asteroid flybys</h2><p class="finding" id="aFind">Loading JPL close-approach data…</p><p class="why"><b>Why it matters:</b> Finding near-Earth asteroids early is planetary defence: the sooner one is spotted, the more time there is to study or deflect it.</p><p class="get"><a href="data/closeapproach.json" download>This page's data (JSON)</a> · <a href="https://ssd-api.jpl.nasa.gov/doc/cad.html" target="_blank" rel="noopener">Original NASA source</a></p></div>
+ <div class="dash-h"><div><h2>Asteroid flybys</h2><p class="finding" id="aFind">Loading JPL close-approach data…</p><p class="why"><b>Why it matters:</b> Finding near-Earth asteroids early is planetary defence: the sooner one is spotted, the more time there is to study it and respond.</p><p class="get"><a href="data/closeapproach.json" download>This page's data (JSON)</a> · <a href="https://ssd-api.jpl.nasa.gov/doc/cad.html" target="_blank" rel="noopener">Original NASA source</a></p></div>
   <span class="src">JPL CNEOS <a href="https://cneos.jpl.nasa.gov/ca/" target="_blank" rel="noopener">close approaches</a> · within 0.05 au (≈19.5 Moon distances)</span></div>
  <div class="kpis" id="aKpi"></div>
  <div class="grid">
-  <div class="card c7"><div><h3>Past 30 days and next 60</h3><div class="sub">Each dot is one pass. Lower is closer; bigger dots are bigger rocks.</div></div><div class="chart tall"><canvas id="aChart"></canvas></div></div>
-  <div class="card c5"><div><h3>Coming up</h3><div class="sub">Next close approaches</div></div><div class="tblwrap"><table><thead><tr><th>Object</th><th>Date (UTC)</th><th class="n">Moon dist.</th><th class="n hide-s">Size</th></tr></thead><tbody id="aTbl"></tbody></table></div><p class="note">Size marked ~ is estimated from brightness (H) at 14% reflectivity.</p></div>
+  <div class="card c7"><div><h3>Past 30 days and next 60</h3><div class="sub">Each dot is one pass. Lower is closer; bigger dots are bigger rocks.</div></div><div class="chart tall"><canvas id="aChart"></canvas></div><p class="note" id="aRisk" hidden></p></div>
+  <div class="card c5"><div class="cardtop"><div><h3>Coming up</h3><div class="sub">Next known close approaches</div></div><div class="ctl" id="aRange" role="group" aria-label="Days ahead"><button type="button" data-r="7" aria-pressed="false">7 d</button><button type="button" data-r="30" aria-pressed="false">30 d</button><button type="button" data-r="60" aria-pressed="true">60 d</button></div></div><div class="tblwrap" tabindex="0" role="region" aria-label="Upcoming close approaches"><table><thead><tr><th>Object</th><th>Date (UTC)</th><th class="n">Moon dist.</th><th class="n hide-s">Size</th></tr></thead><tbody id="aTbl"></tbody></table></div><p class="note">Size marked ~ is estimated from brightness, assuming the surface reflects 14% of sunlight; real values can be about half to twice that. Times are converted to UTC from JPL's TDB.</p></div>
  </div>
 </section>
 
 <section class="dash" id="fireballs" style="--c:#ffb347">
- <div class="dash-h"><div><h2>Fireballs</h2><p class="finding" id="fFind">Loading fireball reports…</p><p class="why"><b>Why it matters:</b> Fireballs show how often natural space rocks hit our atmosphere and how much energy they release, which helps size the real impact risk.</p><p class="get"><a href="data/fireballs.json" download>This page's data (JSON)</a> · <a href="https://ssd-api.jpl.nasa.gov/doc/fireball.html" target="_blank" rel="noopener">Original NASA source</a></p></div>
+ <div class="dash-h"><div><h2>Fireballs</h2><p class="finding" id="fFind">Loading fireball reports…</p><p class="why"><b>Why it matters:</b> Fireballs show natural space rocks hitting our atmosphere and how much energy they release, which helps scientists study how often larger impacts happen.</p><p class="get"><a href="data/fireballs.json" download>This page's data (JSON)</a> · <a href="https://ssd-api.jpl.nasa.gov/doc/fireball.html" target="_blank" rel="noopener">Original NASA source</a></p></div>
   <span class="src">JPL CNEOS <a href="https://cneos.jpl.nasa.gov/fireballs/" target="_blank" rel="noopener">fireball data</a> · bright meteors seen by US government sensors</span></div>
  <div class="kpis" id="fKpi"></div>
  <div class="grid">
-  <div class="card c8"><div><h3>Where they exploded</h3><div class="sub">Circle size shows impact energy. Base map: NASA Black Marble night lights.</div></div><div class="map" id="fMap" role="img" aria-label="World map of fireball locations"></div></div>
-  <div class="card c4"><div><h3>Reports per year</h3><div class="sub">With a known location</div></div><div class="chart tall"><canvas id="fYear"></canvas></div></div>
+  <div class="card c8"><div><h3>Where they exploded</h3><div class="sub">Circle area is proportional to estimated impact energy; red marks the past 12 months. Base map: NASA Black Marble night lights.</div></div><div class="map" id="fMap" role="img" aria-label="World map of fireball locations"></div><p class="note"><span class="scale"><svg width="8" height="8" aria-hidden="true"><circle cx="4.0" cy="4.0" r="2.5" fill="#ffb347" fill-opacity=".5" stroke="#ffd166"/></svg>up to 0.2 kt, or not reported</span><span class="scale"><svg width="14" height="14" aria-hidden="true"><circle cx="7.0" cy="7.0" r="5.5" fill="#ffb347" fill-opacity=".5" stroke="#ffd166"/></svg>1 kt</span><span class="scale"><svg width="27" height="27" aria-hidden="true"><circle cx="13.798373876248844" cy="13.798373876248844" r="12.3" fill="#ffb347" fill-opacity=".5" stroke="#ffd166"/></svg>5 kt</span><span class="scale"><svg width="47" height="47" aria-hidden="true"><circle cx="23.5" cy="23.5" r="22" fill="#ffb347" fill-opacity=".5" stroke="#ffd166"/></svg>16 kt or more</span></p></div>
+  <div class="card c4"><div><h3>Reports per year</h3><div class="sub" id="fYearSub">The latest year is unfinished</div></div><div class="chart tall"><canvas id="fYear"></canvas></div></div>
  </div>
 </section>
 
@@ -167,28 +185,30 @@ td a{color:#8fb3ff;text-decoration:none}
  <div class="kpis" id="xKpi"></div>
  <div class="grid">
   <div class="card c7"><div><h3>Discoveries per year, by method</h3><div class="sub">Stacked by how the planet was found</div></div><div class="chart tall"><canvas id="xYear"></canvas></div></div>
-  <div class="card c5"><div><h3>Size vs. orbit</h3><div class="sub">Radius (Earth = 1) against orbital period, log scales</div></div><div class="chart tall"><canvas id="xScatter"></canvas></div></div>
+  <div class="card c5"><div><h3>Size vs. orbit</h3><div class="sub" id="xScatSub">Radius (Earth = 1) against orbital period, log scales</div></div><div class="chart tall"><canvas id="xScatter"></canvas></div></div>
+  <div class="card c12 lab"><details id="xMore"><summary>Distributions: radius, mass, orbit and distance</summary><div class="lab-in"><div class="ctl" id="xPick" role="group" aria-label="Quantity"><button type="button" data-k="pl_rade" aria-pressed="true">Radius</button><button type="button" data-k="pl_bmasse" aria-pressed="false">Mass</button><button type="button" data-k="pl_orbper" aria-pressed="false">Orbital period</button><button type="button" data-k="sy_dist" aria-pressed="false">Distance</button></div><div class="chart"><canvas id="xDist"></canvas></div><p class="note" id="xDistNote"></p></div></details></div>
  </div>
 </section>
 
 <section class="dash" id="spaceweather" style="--c:#ffd166">
- <div class="dash-h"><div><h2>Space weather</h2><p class="finding" id="sFind">Loading DONKI…</p><p class="why"><b>Why it matters:</b> Solar storms can knock out satellites, degrade GPS and stress power grids. Tracking eruptions gives operators hours to days of warning.</p><p class="get"><a href="data/donki.json" download>This page's data (JSON)</a> · <a href="https://kauai.ccmc.gsfc.nasa.gov/DONKI/" target="_blank" rel="noopener">Original NASA source</a></p></div>
-  <span class="src">NASA CCMC <a href="https://kauai.ccmc.gsfc.nasa.gov/DONKI/" target="_blank" rel="noopener">DONKI</a> · last 90 days</span></div>
+ <div class="dash-h"><div><h2>Space weather</h2><p class="finding" id="sFind">Loading DONKI…</p><p class="why"><b>Why it matters:</b> Solar storms can knock out satellites, degrade GPS and stress power grids. Tracking eruptions helps operators prepare, often hours to days ahead.</p><p class="get"><a href="data/donki.json" download>This page's data (JSON)</a> · <a href="https://ccmc.gsfc.nasa.gov/tools/DONKI/" target="_blank" rel="noopener">Original NASA source</a></p></div>
+  <span class="src">NASA CCMC <a href="https://ccmc.gsfc.nasa.gov/tools/DONKI/" target="_blank" rel="noopener">DONKI</a>, with Kp and X-ray flares from <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a></span></div>
  <div class="kpis" id="sKpi"></div>
  <div class="grid">
-  <div class="card c8"><div><h3>Coronal mass ejections</h3><div class="sub">Launch speed of each eruption from the Sun, km/s</div></div><div class="chart"><canvas id="sCme"></canvas></div></div>
-  <div class="card c4"><div><h3>Solar flares by class</h3><div class="sub">X strongest, then M, C</div></div><div class="chart"><canvas id="sFlr"></canvas></div></div>
+  <div class="card c8"><div class="cardtop"><div><h3>Coronal mass ejections</h3><div class="sub">Estimated speed of each eruption from the Sun, km/s</div></div><div class="ctl" id="sRange" role="group" aria-label="Time window"><button type="button" data-r="1" aria-pressed="false">24 h</button><button type="button" data-r="7" aria-pressed="false">7 d</button><button type="button" data-r="30" aria-pressed="false">30 d</button><button type="button" data-r="90" aria-pressed="true">90 d</button></div></div><div class="chart"><canvas id="sCme"></canvas></div><p class="note" id="sCmeNote" hidden></p></div>
+  <div class="card c4"><div><h3>Solar flares by class</h3><div class="sub">DONKI events. X is strongest, then M, then C</div></div><div class="chart"><canvas id="sFlr"></canvas></div><p class="note" id="sFlrNote" hidden></p></div>
+  <div class="card c12"><div><h3>Kp index</h3><div class="sub">Disturbance of Earth's magnetic field every 3 hours, from NOAA</div></div><div class="chart short"><canvas id="sKp"></canvas></div><p class="note" id="sKpNote" hidden></p></div>
   <div class="card c12"><div><h3>Strongest recent events</h3></div><ul class="list" id="sList"></ul></div>
  </div>
 </section>
 
 <section class="dash" id="events" style="--c:#3ddc97">
- <div class="dash-h"><div><h2>Earth events</h2><p class="finding" id="eFind">Loading EONET (live)…</p><p class="why"><b>Why it matters:</b> These are the disasters satellites are watching as they unfold, the same feed responders and researchers use to see where to look.</p><p class="get"><a href="https://eonet.gsfc.nasa.gov/docs/v3" target="_blank" rel="noopener">Original NASA source</a></p></div>
-  <span class="src">NASA <a href="https://eonet.gsfc.nasa.gov" target="_blank" rel="noopener">EONET</a> · last 12 months, fetched live in your browser</span></div>
+ <div class="dash-h"><div><h2>Earth events</h2><p class="finding" id="eFind">Loading EONET (live)…</p><p class="why"><b>Why it matters:</b> These are natural events NASA links to satellite images as they unfold, so anyone can see where to look.</p><p class="get"><a href="data/eonet.json" download>This page's data (JSON)</a> · <a href="https://eonet.gsfc.nasa.gov/docs/v3" target="_blank" rel="noopener">Original NASA source</a></p></div>
+  <span class="src">NASA <a href="https://eonet.gsfc.nasa.gov" target="_blank" rel="noopener">EONET</a> · last 12 months; the newest 10 days are read live</span></div>
  <div class="kpis" id="eKpi"></div>
  <div class="grid">
-  <div class="card c8"><div><h3>Events per month, by type</h3><div class="sub">By the month each event was first observed</div></div><div class="chart tall"><canvas id="eMonth"></canvas></div></div>
-  <div class="card c4"><div><h3>Not yet closed</h3><div class="sub">Events NASA still lists as open, by type</div></div><div class="chart tall"><canvas id="eOpen"></canvas></div></div>
+  <div class="card c8"><div><h3>Events per month, by type</h3><div class="sub">By the month each event was first observed</div></div><div class="chart tall"><canvas id="eMonth"></canvas></div><p class="note" id="eNote" hidden></p></div>
+  <div class="card c4"><div><h3>Not yet closed</h3><div class="sub">Events EONET still lists as open, by type</div></div><div class="chart tall"><canvas id="eOpen"></canvas></div></div>
  </div>
 </section>
 
@@ -202,14 +222,17 @@ footer a{color:#c3cde0}
 <footer>
  <div class="wrap">
   <span>Built by <a href="https://sahiljangra12.github.io">Sahil Lab</a>. Data from NASA and JPL public archives; not an official NASA site.</span>
-  <span>Refreshed hourly by a GitHub Action · <a href="https://github.com/sahiljangra12/nasa-open-data">Source</a></span>
+  <span>Refreshed several times a day by a GitHub Action · <a href="https://github.com/sahiljangra12/nasa-open-data">Source</a></span>
  </div>
 </footer>
 
-<script src="vendor/chart.umd.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="dash.js?v=6"></script>
-<script src="lab-motion.js?v=1"></script>
-<script src="ui.js?v=1"></script>
+<noscript><p class="wrap note">These dashboards need JavaScript. The data files are in <a href="https://github.com/sahiljangra12/nasa-open-data/tree/main/data">the repository</a>.</p></noscript>
+<script src="vendor/chart.umd.js" defer></script>
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script src="calc.js?v=1" defer></script>
+<script src="atlas.js?v=1" defer></script>
+<script src="dash.js?v=7" defer></script>
+<script src="lab-motion.js?v=1" defer></script>
+<script src="ui.js?v=1" defer></script>
 <script src="https://sahiljangra12.github.io/assets/lab/visits.js" defer></script></body>
 </html>

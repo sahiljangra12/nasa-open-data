@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this site, cite it and the original dataset. Each dashboard has a Copy citation button."
+type: software
+title: "NASA Open Data Atlas"
+version: "2.0.0"
+date-released: 2026-12-29
+authors:
+  - name: "Sahil Lab"
+url: "https://sahillab.com/nasa-open-data/"
+repository-code: "https://github.com/sahiljangra12/nasa-open-data"
+abstract: "Dashboards and plain-language answers from NASA's open datasets, with validated data files, documented methods and automated tests. Not an official NASA product."
+keywords: [NASA, open data, climate, near-Earth objects, exoplanets, space weather, natural hazards]

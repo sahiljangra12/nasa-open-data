@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NASA Open Data Atlas</title>
-<meta name="description" content="What is NASA's data telling us right now? Plain answers from NASA's main open datasets, refreshed every hour: global temperature, asteroid flybys, Earth events, fireballs, exoplanets and the Sun.">
+<meta name="description" content="What is NASA's data telling us right now? Plain answers from NASA's main open datasets, refreshed several times a day: global temperature, asteroid flybys, Earth events, fireballs, exoplanets and the Sun.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="NASA Open Data Atlas">
-<meta property="og:description" content="Plain answers from NASA's main open datasets, refreshed every hour.">
+<meta property="og:description" content="Plain answers from NASA's main open datasets, refreshed several times a day.">
 <meta property="og:image" content="media/earth-orbit.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css?v=4">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -45,13 +45,13 @@
  <div class="wrap copy">
   <span class="pill"><span class="dot"></span><span id="liveTxt">Connecting to NASA feeds…</span></span>
   <h1>What is NASA's data telling us right now?</h1>
-  <p class="lead">NASA publishes tens of thousands of datasets across dozens of archives, written for specialists. This site turns the most important ones into plain answers that refresh every hour, and shows you where the raw data lives.</p>
+  <p class="lead">NASA publishes tens of thousands of datasets across dozens of archives, written for specialists. This site turns the most important ones into plain answers that refresh through the day, and shows you where the raw data lives.</p>
   <div class="ctas"><a class="btn pri" href="#answers">See today's answers</a><a class="btn" href="dashboards.html">Open dashboards</a></div>
  </div>
  <div class="stats"><div class="wrap">
   <div class="stat"><b id="sCmr">—</b><span>datasets in NASA's Earth-science catalog</span></div>
-  <div class="stat"><b id="sEvents">—</b><span>natural events tracked right now</span></div>
-  <div class="stat"><b id="sNeo">—</b><span>asteroid flybys in the next 60 days</span></div>
+  <div class="stat"><b id="sEvents">—</b><span>natural events listed as open, last 60 days</span></div>
+  <div class="stat"><b id="sNeo">—</b><span>known asteroid flybys in the next 60 days</span></div>
   <div class="stat"><b id="sPlanets">—</b><span>confirmed exoplanets</span></div>
  </div></div>
 </section>
@@ -79,7 +79,7 @@
   <h2>Is any asteroid coming close?</h2>
   <div class="ans">…</div><div class="viz"></div>
   <p class="say">Loading close-approach data…</p>
-  <p class="why">NASA tracks every known rock that passes near Earth. Most are small and harmless; finding them early is how we stay safe.</p>
+  <p class="why">A close pass is not an impact forecast. NASA tracks the near-Earth asteroids found so far, and finding them early leaves more time to study them and respond.</p>
   <a class="btn sm" href="dashboards.html#asteroids">Explore asteroid flybys</a>
  </div></div>
 </section>
@@ -90,7 +90,7 @@
   <h2>What is NASA watching on Earth right now?</h2>
   <div class="ans">…</div><div class="viz"></div>
   <p class="say">Loading the live event feed…</p>
-  <p class="why">Satellites spot wildfires, storms and eruptions as they happen. Each dot below is one, on yesterday's satellite view of Earth.</p>
+  <p class="why">Satellites spot wildfires, storms and eruptions as they happen. Each dot below is one, on a recent satellite view of Earth.</p>
  </div></div>
  <div class="mapwrap">
   <div id="map" role="img" aria-label="Satellite map of Earth with current natural events"></div>
@@ -117,7 +117,7 @@
   <h2>How often do space rocks explode in our sky?</h2>
   <div class="ans">…</div><div class="viz"></div>
   <p class="say">Loading fireball reports…</p>
-  <p class="why">Bright fireballs hit the atmosphere every few weeks. Counting them shows how much natural debris reaches Earth.</p>
+  <p class="why">Counting bright fireballs helps scientists estimate how often larger space rocks reach Earth.</p>
   <a class="btn sm" href="dashboards.html#fireballs">See the fireball map</a>
  </div></div>
 </section>
@@ -177,8 +177,8 @@
 
 <div class="wrap">
  <div class="how">
-  <div class="rv"><b>01 · Source</b><h3>Straight from NASA</h3><p>GISS, JPL, the Exoplanet Archive, EONET, DONKI and SDO publish the raw data. Nothing here is typed in by hand.</p></div>
-  <div class="rv"><b>02 · Refresh</b><h3>Pulled every hour</h3><p>An automatic job fetches the latest files hourly, so the numbers move when NASA's do.</p></div>
+  <div class="rv"><b>01 · Source</b><h3>Straight from NASA</h3><p>GISS, JPL, the Exoplanet Archive, EONET, DONKI and SDO publish the raw data, with a little from NOAA, labelled as such. Nothing here is typed in by hand.</p></div>
+  <div class="rv"><b>02 · Refresh</b><h3>Checked through the day</h3><p>An automatic job checks each source several times a day and tests the data before publishing. If a source fails, the last good copy stays, with its date.</p></div>
   <div class="rv"><b>03 · Use it</b><h3>Read it, then go deeper</h3><p>Every answer links to a dashboard, and every dashboard links to the original dataset you can download and cite.</p></div>
  </div>
 </div>
@@ -210,14 +210,14 @@
 </section>
 
 <section id="images" class="wrap pad">
- <div class="shead rv"><div class="eyebrow">Image library</div><h2 style="margin-top:12px">140,000 public-domain images.</h2><p>Searched live from the NASA Image and Video Library.</p></div>
+ <div class="shead rv"><div class="eyebrow">Image library</div><h2 style="margin-top:12px">140,000+ images from NASA.</h2><p>Searched live from the NASA Image and Video Library. Most are free to use; check each image's page for its terms.</p></div>
  <div class="chips scroll" id="imgChips" style="margin-bottom:6px"></div>
  <form class="find" id="imgForm" role="search" style="margin-top:10px"><input id="imgQ" type="search" placeholder="Search NASA images" aria-label="Search NASA images"><button class="btn pri" type="submit">Search</button></form>
  <div class="gallery" id="gallery"></div>
 </section>
 
 <section id="apis" class="wrap pad">
- <div class="shead rv"><div class="eyebrow">Open APIs</div><h2 style="margin-top:12px">The feeds behind this page.</h2><p>All free. The ones on api.nasa.gov share one key; the rest need none. <span id="refreshPill">Events refresh every 5 min, others every 30 min.</span></p></div>
+ <div class="shead rv"><div class="eyebrow">Open APIs</div><h2 style="margin-top:12px">The feeds behind this page.</h2><p>All free. The ones on api.nasa.gov share one key; the rest need none. <span id="refreshPill">While this page is open, events refresh every 5 min and pictures every 30 min.</span></p></div>
  <div class="tbl scroll"><table class="stack"><thead><tr><th>API</th><th>What it gives</th><th>Key</th><th>Updates</th></tr></thead><tbody id="apiRows"></tbody></table></div>
  <div class="keybox">
   <p>Live calls to api.nasa.gov use NASA's shared demo key (about 30 calls an hour per visitor). A free personal key from <a href="https://api.nasa.gov">api.nasa.gov</a> raises that to 1,000 and stays only in this browser.</p>
@@ -235,9 +235,11 @@
  </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="lab-motion.js?v=1"></script>
-<script src="app.js?v=8"></script>
-<script src="ui.js?v=1"></script>
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script src="lab-motion.js?v=1" defer></script>
+<script src="calc.js?v=1" defer></script>
+<script src="atlas.js?v=1" defer></script>
+<script src="app.js?v=9" defer></script>
+<script src="ui.js?v=1" defer></script>
 </body>
 </html>
