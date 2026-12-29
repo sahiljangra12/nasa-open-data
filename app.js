@@ -141,6 +141,9 @@ async function loadEPIC() {
       const [d, t] = x.date.split(' '), [Y,M,D] = d.split('-');
       return {src:`https://epic.gsfc.nasa.gov/archive/natural/${Y}/${M}/${D}/jpg/${x.image}.jpg`, d, t};
     });
+    /* NASA sometimes publishes no new frames for days: say so instead of "today" */
+    const newest = Date.parse(epicImgs.at(-1).d + 'T00:00Z'), late = Date.now() - newest > 3 * 864e5, sec = $('#epicBox').closest('section');
+    sec.querySelector('.eyebrow').textContent = (late ? 'Latest available' : 'Live') + ' · DSCOVR EPIC camera'; sec.querySelector('h2').textContent = late ? `Earth on ${Atlas.dshort(newest)}.` : 'Earth, today.';
     const box = $('#epicBox');
     box.innerHTML = `<img id="epicImg" src="${esc(epicImgs[0].src)}" alt="Full disc of Earth photographed by NASA's EPIC camera">`;
     epicImgs.forEach(x => { const i = new Image(); i.src = x.src; });
