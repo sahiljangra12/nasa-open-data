@@ -10684,6 +10684,20 @@
 ["EONET_27474","Wildfire in Ghana 1034759",["wildfires"],"2026-12-25T00:00Z","2026-12-18T19:00Z","2026-12-18T19:00Z",1,-1.461,9.065,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034759"],
 ["EONET_27475","Wildfire in South Sudan 1034766",["wildfires"],"2026-12-26T00:00Z","2026-12-18T19:00Z","2026-12-18T19:00Z",1,30.912,6.511,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034766"],
 ["EONET_27476","Wildfire in Nigeria 1034761",["wildfires"],"2026-12-27T00:00Z","2026-12-15T19:00Z","2026-12-15T19:00Z",1,10.641,9.037,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034761"],
-["EONET_27477","Wildfire in Central African Republic 1034756",["wildfires"],"2026-12-25T00:00Z","2026-12-13T19:00Z","2026-12-13T19:00Z",1,19.371,7.971,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034756"]
+["EONET_27477","Wildfire in Central African Republic 1034756",["wildfires"],"2026-12-25T00:00Z","2026-12-13T19:00Z","2026-12-13T19:00Z",1,19.371,7.971,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034756"],
+["EONET_27478","Flood in Türkiye 1104340",["floods"],"2026-12-28T00:00Z","2026-12-26T20:00Z","2026-12-26T20:00Z",1,30.883,36.759,"https://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104340"],
+["EONET_27479","Wildfire in Central African Republic 1034776",["wildfires"],"2026-12-27T00:00Z","2026-12-25T19:00Z","2026-12-25T19:00Z",1,24.061,7.716,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034776"],
+["EONET_27480","Wildfire in Central African Republic 1034772",["wildfires"],"2026-12-28T00:00Z","2026-12-25T19:00Z","2026-12-25T19:00Z",1,25.558,6.903,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034772"],
+["EONET_27481","Wildfire in Ethiopia, South Sudan 1034773",["wildfires"],"2026-12-27T00:00Z","2026-12-24T19:00Z","2026-12-24T19:00Z",1,33.695,7.716,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034773"],
+["EONET_27482","Wildfire in Australia 1034782",["wildfires"],"2026-12-27T00:00Z","2026-12-24T19:00Z","2026-12-24T19:00Z",1,142.342,-19.864,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034782"],
+["EONET_27483","Wildfire in Côte d&#039;Ivoire 1034777",["wildfires"],"2026-12-28T00:00Z","2026-12-24T19:00Z","2026-12-24T19:00Z",1,-3.879,8.838,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034777"],
+["EONET_27484","Wildfire in Australia 1034784",["wildfires"],"2026-12-28T00:00Z","2026-12-24T19:00Z","2026-12-24T19:00Z",1,142.338,-19.869,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034784"],
+["EONET_27485","Wildfire in Central African Republic 1034774",["wildfires"],"2026-12-27T00:00Z","2026-12-22T19:00Z","2026-12-22T19:00Z",1,24.261,7.317,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034774"],
+["EONET_27486","Wildfire in Ghana 1034778",["wildfires"],"2026-12-28T00:00Z","2026-12-22T19:00Z","2026-12-22T19:00Z",1,-1.787,10.697,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034778"],
+["EONET_27487","Wildfire in Nigeria 1034779",["wildfires"],"2026-12-27T00:00Z","2026-12-21T19:00Z","2026-12-21T19:00Z",1,5.864,10.69,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034779"],
+["EONET_27488","Wildfire in Nigeria 1034780",["wildfires"],"2026-12-27T00:00Z","2026-12-21T19:00Z","2026-12-21T19:00Z",1,5.707,11.136,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034780"],
+["EONET_27489","Wildfire in Brazil 1034783",["wildfires"],"2026-12-28T00:00Z","2026-12-20T19:00Z","2026-12-20T19:00Z",1,-52.627,-1.639,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034783"],
+["EONET_27490","Wildfire in Central African Republic 1034781",["wildfires"],"2026-12-27T00:00Z","2026-12-20T19:00Z","2026-12-20T19:00Z",1,23.88,7.945,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034781"],
+["EONET_27491","Wildfire in Central African Republic, Democratic Republic of the Congo 1034775",["wildfires"],"2026-12-27T00:00Z","2026-12-20T19:00Z","2026-12-20T19:00Z",1,19.157,4.892,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034775"]
 ],
-"_updated":"2026-12-29T10:49Z"}
+"_updated":"2026-12-29T23:33Z"}

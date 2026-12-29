@@ -362,7 +362,8 @@
 {"t":"2026-12-28T02:00Z","speed":451.0,"type":"S","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/CME/50238/-1","id":"2026-12-28T02:00:00-CME-001","half":10.0,"tech":"Plane-of-sky","cat":"M2M_CATALOG"},
 {"t":"2026-12-28T12:12Z","speed":304.0,"type":"S","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/CME/50242/-1","id":"2026-12-28T12:12:00-CME-001","half":23.0,"tech":"Plane-of-sky","cat":"M2M_CATALOG"},
 {"t":"2026-12-29T06:24Z","speed":344.0,"type":"S","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/CME/50245/-1","id":"2026-12-29T06:24:00-CME-001","half":18.0,"tech":"SWPC_CAT","cat":"M2M_CATALOG"},
-{"t":"2026-12-29T08:00Z","speed":386.0,"type":"S","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/CME/50248/-1","id":"2026-12-29T08:00:00-CME-001","half":15.0,"tech":"SWPC_CAT","cat":"M2M_CATALOG"}
+{"t":"2026-12-29T08:00Z","speed":386.0,"type":"S","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/CME/50248/-1","id":"2026-12-29T08:00:00-CME-001","half":15.0,"tech":"SWPC_CAT","cat":"M2M_CATALOG"},
+{"t":"2026-12-29T19:36Z","speed":1144.0,"type":"O","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/CME/50255/-1","id":"2026-12-29T19:36:00-CME-001","half":29.0,"tech":"SWPC_CAT","cat":"M2M_CATALOG"}
 ],
 "gst":[
 {"t":"2026-10-04T18:00Z","kp":5.67,"link":"https://ccmc.gsfc.nasa.gov/DONKI/view/GST/48966/-1","id":"2026-10-04T18:00:00-GST-001","kps":[["2026-10-04T21:00Z",5.67]]},
@@ -370,4 +371,4 @@
 {"t":"2026-10-31T18:00Z","kp":6.0,"link":"https://ccmc.gsfc.nasa.gov/DONKI/view/GST/49348/-1","id":"2026-10-31T18:00:00-GST-001","kps":[["2026-10-31T21:00Z",6.0]]},
 {"t":"2026-12-24T03:00Z","kp":5.67,"link":"https://ccmc.gsfc.nasa.gov/DONKI/view/GST/50152/-1","id":"2026-12-24T03:00:00-GST-001","kps":[["2026-12-24T06:00Z",5.67],["2026-12-24T21:00Z",5.67]]}
 ],
-"_updated":"2026-12-29T17:57Z"}
+"_updated":"2026-12-29T23:33Z"}
