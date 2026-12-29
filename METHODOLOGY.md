@@ -69,6 +69,7 @@ Source: NASA EONET v3, the past 12 months, plus the newest 10 days read live by 
 - **Observed**: the latest observation is in the window. **First seen**: the first one is. **Open**: EONET gives no closing date. **Closed** dates come from EONET's sources and can lag.
 - **Monthly bars** use the month of first observation. An event with two types is counted under the first.
 - **Map position** is the latest one; an area is shown at the mean of its outline.
+- **Reversed positions**: EONET publishes some flood outlines as latitude, longitude instead of longitude, latitude (for example EONET_24832). Where the result is impossible, the event is counted but gets no position. A reversed position that still falls on Earth cannot be detected, so treat flood locations with care.
 - EONET documents no paging and gives no total, so the pipeline checks that a separate 30-day request is contained in the 12-month one.
 
 EONET is a curated list, not a census. Counts say nothing about severity, people affected or cost.

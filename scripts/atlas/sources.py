@@ -386,11 +386,17 @@ def point(g):
     return round(lon, 3), round(lat, 3)
 
 
-def event_row(e):
+def event_row(e, rep=None):
     gs = sorted(({"d": iso(g["date"]), "g": g} for g in e["geometry"]), key=lambda x: x["d"])
     if not gs:
         raise ValueError("no geometry")
-    lon, lat = point(gs[-1]["g"])
+    try:
+        lon, lat = point(gs[-1]["g"])
+    except (ValueError, KeyError, TypeError, IndexError) as ex:
+        # EONET lists some outlines as latitude, longitude. Not corrected by guesswork: no position, and flagged.
+        lon = lat = None
+        if rep:
+            rep.flag(f"{e['id']} has an impossible position: {ex}")
     src = next((s.get("url") for s in e.get("sources") or [] if s.get("url")), None)
     return [e["id"], e["title"].strip(), [c["id"] for c in e["categories"]], iso(e["closed"]) if e.get("closed") else None,
             gs[0]["d"], gs[-1]["d"], len({g["d"] for g in gs}), lon, lat, src]
@@ -404,13 +410,13 @@ def eonet(prev, now, cond):
     rep.raise_if_failed()
     for e in raw:
         try:
-            rows.append(event_row(e))
+            rows.append(event_row(e, rep))
         except (KeyError, ValueError, TypeError, IndexError) as ex:
             rep.flag(f"unreadable event {e.get('id')}: {ex}")
     rep.records = len(raw)
     rows, rep.duplicates = dedupe(rows, lambda r: r[0])
     rep.valid = len(rows)
-    rep.missing = {"category": sum(not r[2] for r in rows), "source link": sum(not r[9] for r in rows)}
+    rep.missing = {"category": sum(not r[2] for r in rows), "source link": sum(not r[9] for r in rows), "usable position": sum(r[7] is None for r in rows)}
     rep.check("events readable", rep.valid + rep.duplicates >= 0.97 * rep.records, f"{rep.valid} of {rep.records}")
     bad = [r[0] for r in rows if r[4] > r[5]]
     rep.check("observations in time order", not bad, bad[:3])
@@ -426,7 +432,7 @@ def eonet(prev, now, cond):
     except (FetchError, KeyError) as ex:
         titles = (prev or {}).get("category_titles") or {c["id"]: c["title"] for e in raw for c in e.get("categories", [])}
         rep.check("category list available", False, ex, "warn")
-    rows.sort(key=lambda r: (r[5], r[0]), reverse=True)
+    rows.sort(key=lambda r: (len(r[0]), r[0]))   # fixed order, so git stores only what changed
     out = {"source": "NASA EONET v3", "days": 365, "cols": EONET_COLS, "category_titles": titles, "rows": rows}
     return out, rep, {"obs": [min(r[4] for r in rows), max(r[5] for r in rows)], "version": "EONET API v3"}
 

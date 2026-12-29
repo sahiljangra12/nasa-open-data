@@ -19,7 +19,7 @@ CATALOG = {
                   units={"speed": "km/s", "half": "deg", "kp": "Kp index (0-9)"}),
     "swpc": dict(title="Space weather, NOAA", source="NOAA Space Weather Prediction Center", url=S.SWPC, cadence="Kp every 3 hours", every=0, check=14, stale=48, lag=20,
                  units={"kp": "Kp index (0-9)"}),
-    "eonet": dict(title="Earth events", source="NASA EONET v3", url=S.EONET, cadence="hourly to daily", every=4, check=16, stale=7 * 24, lag=None, units={"lon": "deg", "lat": "deg"}),
+    "eonet": dict(title="Earth events", source="NASA EONET v3", url=S.EONET, cadence="hourly to daily", every=8, check=24, stale=7 * 24, lag=None, units={"lon": "deg", "lat": "deg"}),
     "apod": dict(title="Astronomy Picture of the Day", source="NASA APOD", url="https://science.nasa.gov/feed/apod-basic/", cadence="daily", every=0, check=24, stale=72, lag=60, units={}),
 }
 SIMPLE = {"gistemp": S.gistemp, "closeapproach": S.closeapproach, "fireballs": S.fireballs, "exoplanets": S.exoplanets, "eonet": S.eonet, "apod": S.apod}
@@ -35,11 +35,18 @@ def load(path):
         return None
 
 
+def by_line(obj):
+    """Compact JSON with one record per line: small to download, and git stores only the lines that changed."""
+    c = lambda v: json.dumps(v, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    val = lambda v: "[\n" + ",\n".join(map(c, v)) + "\n]" if isinstance(v, list) and v and isinstance(v[0], (list, dict)) else c(v)
+    return "{" + ",\n".join(f"{c(k)}:{val(v)}" for k, v in obj.items()) + "}\n"
+
+
 def write(path, obj, **kw):
     """Atomic: readers see the old file or the new one, never half of one."""
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix=".tmp")
     with os.fdopen(fd, "w", encoding="utf-8") as f:
-        json.dump(obj, f, ensure_ascii=False, allow_nan=False, **(kw or {"separators": (",", ":")}))
+        f.write(json.dumps(obj, ensure_ascii=False, allow_nan=False, **kw) if kw else by_line(obj))
         f.flush()
         os.fsync(f.fileno())
     os.chmod(tmp, 0o644)

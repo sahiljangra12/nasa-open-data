@@ -22,6 +22,9 @@ def build(src, out, new=True):
     json.dump({"events": w.events}, open(f"{out}/eonet-live.json", "w"))
     json.dump(w.kp, open(f"{out}/kp-live.json", "w"))
     if new:
+        for n in ("closeapproach", "donki", "swpc", "eonet", "manifest"):   # synthetic feeds must not be compared with, or merged into, real ones
+            if os.path.exists(f"{out}/data/{n}.json"):
+                os.remove(f"{out}/data/{n}.json")
         S.fetch = w
         only = ["closeapproach", "donki", "swpc", "eonet"]
         R.run(f"{out}/data", now=F.NOW - dt.timedelta(hours=1), only=only, force=True)

@@ -284,7 +284,18 @@ def test_incomplete_event_window_rejected(go, w, monkeypatch):
     go(); real = w.__call__
     w.events += [event(i, ["floods"], [5]) for i in range(10, 40)]
     monkeypatch.setattr(S, "fetch", lambda url, **k: World.__call__(w, url, **k) if "days=30" in url or "eonet" not in url else World()(url, **k))
-    s, _ = go(now=NOW + dt.timedelta(hours=5)); assert "30-day request" in s["eonet"]
+    s, _ = go(now=NOW + dt.timedelta(hours=9)); assert "30-day request" in s["eonet"]
+
+
+def test_reversed_coordinates_keep_the_event_without_a_position(go, w):
+    e = event(77, ["floods"], [5]); e["geometry"] = [{"date": e["geometry"][0]["date"], "type": "Polygon", "coordinates": [[[17.6, -101.6], [17.7, -101.6], [17.7, -101.7], [17.6, -101.6]]]}]
+    w.events.append(e); _, m = go(); r = next(x for x in go.load("eonet")["rows"] if x[0] == "EONET_77")
+    assert r[7] is None and r[8] is None and m["eonet"]["missing"]["usable position"] == 1 and "EONET_77" in m["eonet"]["review"][0]
+
+
+def test_one_record_per_line_is_the_same_json(go):
+    go(); t = open(go.dir + "/eonet.json").read(); assert t.count("\n") > 5
+    o = {"a": [], "b": [[1, None]], "c": "x\ny", "d": {"k": [1]}}; assert json.loads(R.by_line(o)) == o
 
 
 def test_event_without_geometry_reported(go, w):
