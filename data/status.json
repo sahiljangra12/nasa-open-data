@@ -1,11 +1,13 @@
 {
- "updated": "2026-12-29T09:29Z",
+ "updated": "2026-12-29T10:35Z",
  "status": {
   "gistemp": "ok",
   "closeapproach": "ok",
   "fireballs": "ok",
   "exoplanets": "ok",
   "donki": "ok",
+  "swpc": "ok",
+  "eonet": "ok",
   "apod": "ok"
  }
 }

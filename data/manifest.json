@@ -1,0 +1,587 @@
+{
+ "schema": 1,
+ "updated": "2026-12-29T10:35Z",
+ "transform": "2.0.0",
+ "datasets": {
+  "gistemp": {
+   "retrieved": "2026-12-29T10:35Z",
+   "title": "Global temperature",
+   "source": "NASA GISS GISTEMP v4",
+   "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+   "file": "data/gistemp.json",
+   "cadence": "monthly, around mid-month",
+   "units": {
+    "annual": "°C anomaly",
+    "monthly": "°C anomaly"
+   },
+   "expect": {
+    "check": 48,
+    "stale": 1080,
+    "lag": 1800
+   },
+   "baseline": "1951-1980 mean",
+   "checked": "2026-12-29T10:35Z",
+   "records": 1764,
+   "valid": 1763,
+   "missing": {
+    "months not yet published": 1
+   },
+   "duplicates": 0,
+   "validation": [
+    {
+     "check": "expected columns",
+     "result": "pass"
+    },
+    {
+     "check": "years consecutive from 1880",
+     "result": "pass"
+    },
+    {
+     "check": "months unique and in order",
+     "result": "pass"
+    },
+    {
+     "check": "no month in the future",
+     "result": "pass"
+    },
+    {
+     "check": "anomalies physically plausible",
+     "result": "pass"
+    },
+    {
+     "check": "1951-1980 mean is zero (baseline)",
+     "result": "pass"
+    },
+    {
+     "check": "months not unexpectedly reduced",
+     "result": "pass"
+    },
+    {
+     "check": "revisions to past months are small",
+     "result": "pass"
+    }
+   ],
+   "version": "GISTEMP v4",
+   "coverage": [
+    "1880-01",
+    "2026-11"
+   ],
+   "latest": "2026-11",
+   "http": {
+    "etag": "\"325a-663b6302b4f2a\"",
+    "last_modified": "Mon, 28 Dec 2026 18:53:23 GMT"
+   },
+   "published": "Mon, 28 Dec 2026 18:53:23 GMT",
+   "changed": "2026-12-29T10:35Z",
+   "ok": true,
+   "failures": 0,
+   "sha256": "d55370e792a28703f07c94323f1825244071a65bc238d1876f59d7688b281fd2",
+   "transform": "2.0.0",
+   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+  },
+  "closeapproach": {
+   "retrieved": "2026-12-29T10:35Z",
+   "title": "Asteroid flybys",
+   "source": "NASA/JPL CNEOS close-approach API",
+   "url": "https://ssd-api.jpl.nasa.gov/cad.api",
+   "file": "data/closeapproach.json",
+   "cadence": "continuous",
+   "units": {
+    "au": "au",
+    "ld": "lunar distance (384,400 km)",
+    "v": "km/s",
+    "h": "mag",
+    "diam_km": "km"
+   },
+   "expect": {
+    "check": 14,
+    "stale": 72,
+    "lag": null
+   },
+   "checked": "2026-12-29T10:35Z",
+   "records": 199,
+   "valid": 199,
+   "missing": {
+    "h": 0,
+    "diam_km": 199,
+    "t_sigma": 0
+   },
+   "duplicates": 0,
+   "validation": [
+    {
+     "check": "API version 1.5",
+     "result": "pass"
+    },
+    {
+     "check": "rows readable",
+     "result": "pass"
+    },
+    {
+     "check": "not empty",
+     "result": "pass"
+    },
+    {
+     "check": "records not unexpectedly reduced",
+     "result": "pass"
+    }
+   ],
+   "version": "cad.api 1.5",
+   "coverage": [
+    "2026-11-28T01:41:25Z",
+    "2027-02-26T11:18:55Z"
+   ],
+   "latest": "2027-02-26T11:18:55Z",
+   "published": null,
+   "changed": "2026-12-29T10:35Z",
+   "ok": true,
+   "failures": 0,
+   "sha256": "53daa9d7c6d356fd78b6b706d36a82810c481149352518d6e249b587f5ff6335",
+   "transform": "2.0.0",
+   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+  },
+  "fireballs": {
+   "retrieved": "2026-12-29T10:35Z",
+   "title": "Fireballs",
+   "source": "NASA/JPL CNEOS fireball API",
+   "url": "https://ssd-api.jpl.nasa.gov/fireball.api",
+   "file": "data/fireballs.json",
+   "cadence": "irregular; reports can arrive weeks late",
+   "units": {
+    "e": "10^10 J radiated",
+    "kt": "kt TNT, total impact energy",
+    "alt": "km",
+    "vel": "km/s",
+    "lat": "deg",
+    "lon": "deg"
+   },
+   "expect": {
+    "check": 24,
+    "stale": 336,
+    "lag": null
+   },
+   "checked": "2026-12-29T10:35Z",
+   "records": 1074,
+   "valid": 1074,
+   "missing": {
+    "location": 186,
+    "e": 0,
+    "kt": 0,
+    "alt": 472,
+    "vel": 711
+   },
+   "duplicates": 0,
+   "validation": [
+    {
+     "check": "rows readable",
+     "result": "pass"
+    },
+    {
+     "check": "not empty",
+     "result": "pass"
+    },
+    {
+     "check": "no event in the future",
+     "result": "pass"
+    },
+    {
+     "check": "records not unexpectedly reduced",
+     "result": "pass"
+    }
+   ],
+   "version": "fireball.api 1.2",
+   "coverage": [
+    "1988-04-15T03:03:10Z",
+    "2026-10-04T03:14:45Z"
+   ],
+   "latest": "2026-10-04T03:14:45Z",
+   "published": null,
+   "changed": "2026-12-29T10:35Z",
+   "ok": true,
+   "failures": 0,
+   "sha256": "9c400f4dbfbc32d1f6399a70c538a9c8a976c3a54bc440517c6bfc1c6adca4e9",
+   "transform": "2.0.0",
+   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+  },
+  "exoplanets": {
+   "retrieved": "2026-12-29T10:35Z",
+   "title": "Exoplanets",
+   "source": "NASA Exoplanet Archive, pscomppars",
+   "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+   "file": "data/exoplanets.json",
+   "cadence": "about weekly",
+   "units": {
+    "pl_rade": "Earth radii",
+    "pl_bmasse": "Earth masses",
+    "pl_orbper": "days",
+    "sy_dist": "parsec",
+    "pl_eqt": "K"
+   },
+   "expect": {
+    "check": 48,
+    "stale": 720,
+    "lag": null
+   },
+   "checked": "2026-12-29T10:35Z",
+   "records": 6488,
+   "valid": 6488,
+   "missing": {
+    "pl_name": 0,
+    "disc_year": 0,
+    "discoverymethod": 0,
+    "pl_rade": 50,
+    "pl_bmasse": 31,
+    "pl_orbper": 358,
+    "sy_dist": 28,
+    "pl_eqt": 549
+   },
+   "duplicates": 0,
+   "validation": [
+    {
+     "check": "one row per planet",
+     "result": "pass"
+    },
+    {
+     "check": "rows readable",
+     "result": "pass"
+    },
+    {
+     "check": "not empty",
+     "result": "pass"
+    },
+    {
+     "check": "planets not unexpectedly reduced",
+     "result": "pass"
+    },
+    {
+     "check": "count agrees with the archive's Planetary Systems table",
+     "result": "pass"
+    }
+   ],
+   "version": "pscomppars",
+   "coverage": [
+    "1992",
+    "2026"
+   ],
+   "latest": "2026",
+   "published": "2026-12-17",
+   "changed": "2026-12-29T10:35Z",
+   "ok": true,
+   "failures": 0,
+   "sha256": "08f32d2a81a9dff25f6860487dca312d76af281565d6deaa2c0278c19638729f",
+   "transform": "2.0.0",
+   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+  },
+  "donki": {
+   "title": "Space weather",
+   "source": "NASA CCMC DONKI",
+   "url": "https://ccmc.gsfc.nasa.gov/DONKI-API/get/",
+   "file": "data/donki.json",
+   "cadence": "as events are analysed",
+   "units": {
+    "speed": "km/s",
+    "half": "deg",
+    "kp": "Kp index (0-9)"
+   },
+   "expect": {
+    "check": 14,
+    "stale": 72,
+    "lag": null
+   },
+   "checked": "2026-12-29T10:35Z",
+   "feeds": {
+    "flr": {
+     "checked": "2026-12-29T10:35Z",
+     "ok": true,
+     "retrieved": "2026-12-29T10:35Z",
+     "failures": 0,
+     "latest": "2026-12-12T00:35Z",
+     "records": 44,
+     "valid": 44,
+     "missing": {
+      "source location": 0
+     },
+     "duplicates": 0,
+     "validation": [
+      {
+       "check": "records readable",
+       "result": "pass"
+      },
+      {
+       "check": "no event in the future",
+       "result": "pass"
+      },
+      {
+       "check": "not suddenly empty",
+       "result": "pass"
+      }
+     ]
+    },
+    "cme": {
+     "checked": "2026-12-29T10:35Z",
+     "ok": true,
+     "retrieved": "2026-12-29T10:35Z",
+     "failures": 0,
+     "latest": "2026-12-28T12:12Z",
+     "records": 313,
+     "valid": 313,
+     "missing": {
+      "speed": 1
+     },
+     "duplicates": 0,
+     "validation": [
+      {
+       "check": "records readable",
+       "result": "pass"
+      },
+      {
+       "check": "no event in the future",
+       "result": "pass"
+      },
+      {
+       "check": "not suddenly empty",
+       "result": "pass"
+      }
+     ]
+    },
+    "gst": {
+     "checked": "2026-12-29T10:35Z",
+     "ok": true,
+     "retrieved": "2026-12-29T10:35Z",
+     "failures": 0,
+     "latest": "2026-12-24T03:00Z",
+     "records": 4,
+     "valid": 4,
+     "missing": {
+      "Kp": 0
+     },
+     "duplicates": 0,
+     "validation": [
+      {
+       "check": "records readable",
+       "result": "pass"
+      },
+      {
+       "check": "no event in the future",
+       "result": "pass"
+      },
+      {
+       "check": "not suddenly empty",
+       "result": "pass"
+      },
+      {
+       "check": "Kp between 0 and 9",
+       "result": "pass"
+      }
+     ]
+    }
+   },
+   "latest": "2026-12-28T12:12Z",
+   "records": 361,
+   "valid": 361,
+   "partial": [],
+   "changed": "2026-12-29T10:35Z",
+   "ok": true,
+   "retrieved": "2026-12-29T10:35Z",
+   "failures": 0,
+   "sha256": "5df602254321a97e726ba2cac9eb544ab40108c85203f930932cbbc160c05de1",
+   "transform": "2.0.0",
+   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+  },
+  "swpc": {
+   "title": "Space weather, NOAA",
+   "source": "NOAA Space Weather Prediction Center",
+   "url": "https://services.swpc.noaa.gov/",
+   "file": "data/swpc.json",
+   "cadence": "Kp every 3 hours",
+   "units": {
+    "kp": "Kp index (0-9)"
+   },
+   "expect": {
+    "check": 14,
+    "stale": 48,
+    "lag": 20
+   },
+   "checked": "2026-12-29T10:35Z",
+   "feeds": {
+    "kp": {
+     "checked": "2026-12-29T10:35Z",
+     "ok": true,
+     "retrieved": "2026-12-29T10:35Z",
+     "failures": 0,
+     "latest": "2026-12-29T06:00Z",
+     "records": 81,
+     "valid": 81,
+     "missing": {},
+     "duplicates": 0,
+     "validation": [
+      {
+       "check": "list of records",
+       "result": "pass"
+      },
+      {
+       "check": "records readable",
+       "result": "pass"
+      },
+      {
+       "check": "contains observations",
+       "result": "pass"
+      }
+     ]
+    },
+    "flares": {
+     "checked": "2026-12-29T10:35Z",
+     "ok": true,
+     "retrieved": "2026-12-29T10:35Z",
+     "failures": 0,
+     "latest": "2026-12-29T09:34Z",
+     "records": 44,
+     "valid": 44,
+     "missing": {},
+     "duplicates": 0,
+     "validation": [
+      {
+       "check": "list of records",
+       "result": "pass"
+      },
+      {
+       "check": "records readable",
+       "result": "pass"
+      }
+     ]
+    }
+   },
+   "latest": "2026-12-29T09:34Z",
+   "records": 125,
+   "valid": 125,
+   "partial": [],
+   "changed": "2026-12-29T10:35Z",
+   "ok": true,
+   "retrieved": "2026-12-29T10:35Z",
+   "failures": 0,
+   "sha256": "286c43a32a368bdde03b0c45927c3510516680b3db33501d4bdf1f23ac8d0006",
+   "transform": "2.0.0",
+   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+  },
+  "eonet": {
+   "title": "Earth events",
+   "source": "NASA EONET v3",
+   "url": "https://eonet.gsfc.nasa.gov/api/v3/events",
+   "file": "data/eonet.json",
+   "cadence": "hourly to daily",
+   "units": {
+    "lon": "deg",
+    "lat": "deg"
+   },
+   "expect": {
+    "check": 16,
+    "stale": 168,
+    "lag": null
+   },
+   "checked": "2026-12-29T10:35Z",
+   "records": 10682,
+   "valid": 10635,
+   "missing": {
+    "category": 0,
+    "source link": 0
+   },
+   "duplicates": 0,
+   "validation": [
+    {
+     "check": "event list present",
+     "result": "pass"
+    },
+    {
+     "check": "events readable",
+     "result": "pass"
+    },
+    {
+     "check": "observations in time order",
+     "result": "pass"
+    },
+    {
+     "check": "30-day request is contained in the 12-month one",
+     "result": "pass"
+    }
+   ],
+   "review": [
+    "unreadable event EONET_24511: coordinates 98.74291857849127, 16.819754391160476",
+    "unreadable event EONET_24832: coordinates -101.657741752, 17.676649412",
+    "unreadable event EONET_24761: coordinates -90.56232070592824, 14.556938682059283",
+    "unreadable event EONET_24723: coordinates 139.67244500714284, 35.274640350000006",
+    "unreadable event EONET_24724: coordinates 101.93821793062827, 4.863316841398654",
+    "unreadable event EONET_24630: coordinates 124.85489103401015, 7.1767893426395934",
+    "unreadable event EONET_24632: coordinates 103.03156383418504, 13.696848254276492",
+    "unreadable event EONET_24512: coordinates 97.97073941656286, 3.3572258217440547",
+    "unreadable event EONET_24313: coordinates 92.79520100135542, 22.404428785993975",
+    "unreadable event EONET_24157: coordinates 99.07092205794301, 2.1466679138224696",
+    "unreadable event EONET_23872: coordinates 137.18712336931569, 36.563332407431936",
+    "unreadable event EONET_23921: coordinates 107.999556, 13.9738436",
+    "unreadable event EONET_23691: coordinates 126.57588591999999, 35.30095343",
+    "unreadable event EONET_23617: coordinates 120.55053764741784, 15.090290546244132",
+    "unreadable event EONET_23692: coordinates 107.17214154452617, 14.009557829880226",
+    "unreadable event EONET_23529: coordinates 169.3776358270193, -45.00066757167024",
+    "unreadable event EONET_23392: coordinates 138.15081489238096, -32.846164598095235",
+    "unreadable event EONET_23469: coordinates 124.50219335213204, 40.09265824552957",
+    "unreadable event EONET_23394: coordinates 117.02164392690005, 25.37119360097247",
+    "unreadable event EONET_23395: coordinates 99.11808356946004, 14.596110293226243",
+    "unreadable event EONET_22803: coordinates -107.393395, 24.7978965",
+    "unreadable event EONET_22935: coordinates 120.2880193, 14.8422319",
+    "unreadable event EONET_22736: coordinates 126.38802995, 34.793094350000004",
+    "unreadable event EONET_22849: coordinates 120.8160243, 0.5569397000000001",
+    "unreadable event EONET_22937: coordinates 106.0609131, 12.3664567"
+   ],
+   "version": "EONET API v3",
+   "coverage": [
+    "2011-08-30T00:00Z",
+    "2026-12-26T20:00Z"
+   ],
+   "latest": "2026-12-26T20:00Z",
+   "published": null,
+   "changed": "2026-12-29T10:35Z",
+   "ok": true,
+   "retrieved": "2026-12-29T10:35Z",
+   "failures": 0,
+   "sha256": "2700cb2053069de67acca9374988713358fb57fa065aef63b0962cd7eda0373e",
+   "transform": "2.0.0",
+   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+  },
+  "apod": {
+   "retrieved": "2026-12-29T10:35Z",
+   "title": "Astronomy Picture of the Day",
+   "source": "NASA APOD",
+   "url": "https://science.nasa.gov/feed/apod-basic/",
+   "file": "data/apod.json",
+   "cadence": "daily",
+   "units": {},
+   "expect": {
+    "check": 24,
+    "stale": 72,
+    "lag": 60
+   },
+   "checked": "2026-12-29T10:35Z",
+   "records": 1,
+   "valid": 1,
+   "missing": {},
+   "duplicates": 0,
+   "validation": [
+    {
+     "check": "title, date and secure media link",
+     "result": "pass"
+    }
+   ],
+   "version": null,
+   "coverage": [
+    "2026-12-29",
+    "2026-12-29"
+   ],
+   "latest": "2026-12-29",
+   "published": null,
+   "changed": "2026-12-29T09:29Z",
+   "ok": true,
+   "failures": 0,
+   "sha256": "db119ea909ccaab7b133b8b9d6dcf3cf26dc568d66de9e39f3ce6064164ccd86",
+   "transform": "2.0.0",
+   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+  }
+ }
+}
