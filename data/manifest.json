@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated": "2026-12-29T10:35Z",
- "transform": "2.0.0",
+ "updated": "2026-12-29T10:49Z",
+ "transform": "2.0.1",
  "datasets": {
   "gistemp": {
-   "retrieved": "2026-12-29T10:35Z",
+   "retrieved": "2026-12-29T10:49Z",
    "title": "Global temperature",
    "source": "NASA GISS GISTEMP v4",
    "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
@@ -20,7 +20,7 @@
     "lag": 1800
    },
    "baseline": "1951-1980 mean",
-   "checked": "2026-12-29T10:35Z",
+   "checked": "2026-12-29T10:49Z",
    "records": 1764,
    "valid": 1763,
    "missing": {
@@ -76,11 +76,11 @@
    "ok": true,
    "failures": 0,
    "sha256": "d55370e792a28703f07c94323f1825244071a65bc238d1876f59d7688b281fd2",
-   "transform": "2.0.0",
-   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+   "transform": "2.0.1",
+   "code": "b266b4a2a7ce8a190234b9af254a0a81e9bd5f03"
   },
   "closeapproach": {
-   "retrieved": "2026-12-29T10:35Z",
+   "retrieved": "2026-12-29T10:49Z",
    "title": "Asteroid flybys",
    "source": "NASA/JPL CNEOS close-approach API",
    "url": "https://ssd-api.jpl.nasa.gov/cad.api",
@@ -98,7 +98,7 @@
     "stale": 72,
     "lag": null
    },
-   "checked": "2026-12-29T10:35Z",
+   "checked": "2026-12-29T10:49Z",
    "records": 199,
    "valid": 199,
    "missing": {
@@ -136,11 +136,11 @@
    "ok": true,
    "failures": 0,
    "sha256": "53daa9d7c6d356fd78b6b706d36a82810c481149352518d6e249b587f5ff6335",
-   "transform": "2.0.0",
-   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+   "transform": "2.0.1",
+   "code": "b266b4a2a7ce8a190234b9af254a0a81e9bd5f03"
   },
   "fireballs": {
-   "retrieved": "2026-12-29T10:35Z",
+   "retrieved": "2026-12-29T10:49Z",
    "title": "Fireballs",
    "source": "NASA/JPL CNEOS fireball API",
    "url": "https://ssd-api.jpl.nasa.gov/fireball.api",
@@ -159,7 +159,7 @@
     "stale": 336,
     "lag": null
    },
-   "checked": "2026-12-29T10:35Z",
+   "checked": "2026-12-29T10:49Z",
    "records": 1074,
    "valid": 1074,
    "missing": {
@@ -199,11 +199,11 @@
    "ok": true,
    "failures": 0,
    "sha256": "9c400f4dbfbc32d1f6399a70c538a9c8a976c3a54bc440517c6bfc1c6adca4e9",
-   "transform": "2.0.0",
-   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+   "transform": "2.0.1",
+   "code": "b266b4a2a7ce8a190234b9af254a0a81e9bd5f03"
   },
   "exoplanets": {
-   "retrieved": "2026-12-29T10:35Z",
+   "retrieved": "2026-12-29T10:49Z",
    "title": "Exoplanets",
    "source": "NASA Exoplanet Archive, pscomppars",
    "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
@@ -221,7 +221,7 @@
     "stale": 720,
     "lag": null
    },
-   "checked": "2026-12-29T10:35Z",
+   "checked": "2026-12-29T10:49Z",
    "records": 6488,
    "valid": 6488,
    "missing": {
@@ -268,8 +268,8 @@
    "ok": true,
    "failures": 0,
    "sha256": "08f32d2a81a9dff25f6860487dca312d76af281565d6deaa2c0278c19638729f",
-   "transform": "2.0.0",
-   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+   "transform": "2.0.1",
+   "code": "b266b4a2a7ce8a190234b9af254a0a81e9bd5f03"
   },
   "donki": {
    "title": "Space weather",
@@ -287,12 +287,12 @@
     "stale": 72,
     "lag": null
    },
-   "checked": "2026-12-29T10:35Z",
+   "checked": "2026-12-29T10:49Z",
    "feeds": {
     "flr": {
-     "checked": "2026-12-29T10:35Z",
+     "checked": "2026-12-29T10:49Z",
      "ok": true,
-     "retrieved": "2026-12-29T10:35Z",
+     "retrieved": "2026-12-29T10:49Z",
      "failures": 0,
      "latest": "2026-12-12T00:35Z",
      "records": 44,
@@ -317,9 +317,9 @@
      ]
     },
     "cme": {
-     "checked": "2026-12-29T10:35Z",
+     "checked": "2026-12-29T10:49Z",
      "ok": true,
-     "retrieved": "2026-12-29T10:35Z",
+     "retrieved": "2026-12-29T10:49Z",
      "failures": 0,
      "latest": "2026-12-28T12:12Z",
      "records": 313,
@@ -344,9 +344,9 @@
      ]
     },
     "gst": {
-     "checked": "2026-12-29T10:35Z",
+     "checked": "2026-12-29T10:49Z",
      "ok": true,
-     "retrieved": "2026-12-29T10:35Z",
+     "retrieved": "2026-12-29T10:49Z",
      "failures": 0,
      "latest": "2026-12-24T03:00Z",
      "records": 4,
@@ -381,11 +381,11 @@
    "partial": [],
    "changed": "2026-12-29T10:35Z",
    "ok": true,
-   "retrieved": "2026-12-29T10:35Z",
+   "retrieved": "2026-12-29T10:49Z",
    "failures": 0,
    "sha256": "5df602254321a97e726ba2cac9eb544ab40108c85203f930932cbbc160c05de1",
-   "transform": "2.0.0",
-   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+   "transform": "2.0.1",
+   "code": "b266b4a2a7ce8a190234b9af254a0a81e9bd5f03"
   },
   "swpc": {
    "title": "Space weather, NOAA",
@@ -401,12 +401,12 @@
     "stale": 48,
     "lag": 20
    },
-   "checked": "2026-12-29T10:35Z",
+   "checked": "2026-12-29T10:49Z",
    "feeds": {
     "kp": {
-     "checked": "2026-12-29T10:35Z",
+     "checked": "2026-12-29T10:49Z",
      "ok": true,
-     "retrieved": "2026-12-29T10:35Z",
+     "retrieved": "2026-12-29T10:49Z",
      "failures": 0,
      "latest": "2026-12-29T06:00Z",
      "records": 81,
@@ -429,9 +429,9 @@
      ]
     },
     "flares": {
-     "checked": "2026-12-29T10:35Z",
+     "checked": "2026-12-29T10:49Z",
      "ok": true,
-     "retrieved": "2026-12-29T10:35Z",
+     "retrieved": "2026-12-29T10:49Z",
      "failures": 0,
      "latest": "2026-12-29T09:34Z",
      "records": 44,
@@ -456,11 +456,11 @@
    "partial": [],
    "changed": "2026-12-29T10:35Z",
    "ok": true,
-   "retrieved": "2026-12-29T10:35Z",
+   "retrieved": "2026-12-29T10:49Z",
    "failures": 0,
    "sha256": "286c43a32a368bdde03b0c45927c3510516680b3db33501d4bdf1f23ac8d0006",
-   "transform": "2.0.0",
-   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+   "transform": "2.0.1",
+   "code": "b266b4a2a7ce8a190234b9af254a0a81e9bd5f03"
   },
   "eonet": {
    "title": "Earth events",
@@ -473,16 +473,17 @@
     "lat": "deg"
    },
    "expect": {
-    "check": 16,
+    "check": 24,
     "stale": 168,
     "lag": null
    },
-   "checked": "2026-12-29T10:35Z",
+   "checked": "2026-12-29T10:49Z",
    "records": 10682,
-   "valid": 10635,
+   "valid": 10682,
    "missing": {
     "category": 0,
-    "source link": 0
+    "source link": 0,
+    "usable position": 47
    },
    "duplicates": 0,
    "validation": [
@@ -499,36 +500,40 @@
      "result": "pass"
     },
     {
+     "check": "events not unexpectedly reduced",
+     "result": "pass"
+    },
+    {
      "check": "30-day request is contained in the 12-month one",
      "result": "pass"
     }
    ],
    "review": [
-    "unreadable event EONET_24511: coordinates 98.74291857849127, 16.819754391160476",
-    "unreadable event EONET_24832: coordinates -101.657741752, 17.676649412",
-    "unreadable event EONET_24761: coordinates -90.56232070592824, 14.556938682059283",
-    "unreadable event EONET_24723: coordinates 139.67244500714284, 35.274640350000006",
-    "unreadable event EONET_24724: coordinates 101.93821793062827, 4.863316841398654",
-    "unreadable event EONET_24630: coordinates 124.85489103401015, 7.1767893426395934",
-    "unreadable event EONET_24632: coordinates 103.03156383418504, 13.696848254276492",
-    "unreadable event EONET_24512: coordinates 97.97073941656286, 3.3572258217440547",
-    "unreadable event EONET_24313: coordinates 92.79520100135542, 22.404428785993975",
-    "unreadable event EONET_24157: coordinates 99.07092205794301, 2.1466679138224696",
-    "unreadable event EONET_23872: coordinates 137.18712336931569, 36.563332407431936",
-    "unreadable event EONET_23921: coordinates 107.999556, 13.9738436",
-    "unreadable event EONET_23691: coordinates 126.57588591999999, 35.30095343",
-    "unreadable event EONET_23617: coordinates 120.55053764741784, 15.090290546244132",
-    "unreadable event EONET_23692: coordinates 107.17214154452617, 14.009557829880226",
-    "unreadable event EONET_23529: coordinates 169.3776358270193, -45.00066757167024",
-    "unreadable event EONET_23392: coordinates 138.15081489238096, -32.846164598095235",
-    "unreadable event EONET_23469: coordinates 124.50219335213204, 40.09265824552957",
-    "unreadable event EONET_23394: coordinates 117.02164392690005, 25.37119360097247",
-    "unreadable event EONET_23395: coordinates 99.11808356946004, 14.596110293226243",
-    "unreadable event EONET_22803: coordinates -107.393395, 24.7978965",
-    "unreadable event EONET_22935: coordinates 120.2880193, 14.8422319",
-    "unreadable event EONET_22736: coordinates 126.38802995, 34.793094350000004",
-    "unreadable event EONET_22849: coordinates 120.8160243, 0.5569397000000001",
-    "unreadable event EONET_22937: coordinates 106.0609131, 12.3664567"
+    "EONET_24511 has an impossible position: coordinates 98.74291857849127, 16.819754391160476",
+    "EONET_24832 has an impossible position: coordinates -101.657741752, 17.676649412",
+    "EONET_24761 has an impossible position: coordinates -90.56232070592824, 14.556938682059283",
+    "EONET_24723 has an impossible position: coordinates 139.67244500714284, 35.274640350000006",
+    "EONET_24724 has an impossible position: coordinates 101.93821793062827, 4.863316841398654",
+    "EONET_24630 has an impossible position: coordinates 124.85489103401015, 7.1767893426395934",
+    "EONET_24632 has an impossible position: coordinates 103.03156383418504, 13.696848254276492",
+    "EONET_24512 has an impossible position: coordinates 97.97073941656286, 3.3572258217440547",
+    "EONET_24313 has an impossible position: coordinates 92.79520100135542, 22.404428785993975",
+    "EONET_24157 has an impossible position: coordinates 99.07092205794301, 2.1466679138224696",
+    "EONET_23872 has an impossible position: coordinates 137.18712336931569, 36.563332407431936",
+    "EONET_23921 has an impossible position: coordinates 107.999556, 13.9738436",
+    "EONET_23691 has an impossible position: coordinates 126.57588591999999, 35.30095343",
+    "EONET_23617 has an impossible position: coordinates 120.55053764741784, 15.090290546244132",
+    "EONET_23692 has an impossible position: coordinates 107.17214154452617, 14.009557829880226",
+    "EONET_23529 has an impossible position: coordinates 169.3776358270193, -45.00066757167024",
+    "EONET_23392 has an impossible position: coordinates 138.15081489238096, -32.846164598095235",
+    "EONET_23469 has an impossible position: coordinates 124.50219335213204, 40.09265824552957",
+    "EONET_23394 has an impossible position: coordinates 117.02164392690005, 25.37119360097247",
+    "EONET_23395 has an impossible position: coordinates 99.11808356946004, 14.596110293226243",
+    "EONET_22803 has an impossible position: coordinates -107.393395, 24.7978965",
+    "EONET_22935 has an impossible position: coordinates 120.2880193, 14.8422319",
+    "EONET_22736 has an impossible position: coordinates 126.38802995, 34.793094350000004",
+    "EONET_22849 has an impossible position: coordinates 120.8160243, 0.5569397000000001",
+    "EONET_22937 has an impossible position: coordinates 106.0609131, 12.3664567"
    ],
    "version": "EONET API v3",
    "coverage": [
@@ -537,16 +542,16 @@
    ],
    "latest": "2026-12-26T20:00Z",
    "published": null,
-   "changed": "2026-12-29T10:35Z",
+   "changed": "2026-12-29T10:49Z",
    "ok": true,
-   "retrieved": "2026-12-29T10:35Z",
+   "retrieved": "2026-12-29T10:49Z",
    "failures": 0,
-   "sha256": "2700cb2053069de67acca9374988713358fb57fa065aef63b0962cd7eda0373e",
-   "transform": "2.0.0",
-   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+   "sha256": "6ffee85cbbffd1c58eb3c051092478f821b6cfd83cdd2d04c508c6dc00fd48e3",
+   "transform": "2.0.1",
+   "code": "b266b4a2a7ce8a190234b9af254a0a81e9bd5f03"
   },
   "apod": {
-   "retrieved": "2026-12-29T10:35Z",
+   "retrieved": "2026-12-29T10:49Z",
    "title": "Astronomy Picture of the Day",
    "source": "NASA APOD",
    "url": "https://science.nasa.gov/feed/apod-basic/",
@@ -558,7 +563,7 @@
     "stale": 72,
     "lag": 60
    },
-   "checked": "2026-12-29T10:35Z",
+   "checked": "2026-12-29T10:49Z",
    "records": 1,
    "valid": 1,
    "missing": {},
@@ -580,8 +585,8 @@
    "ok": true,
    "failures": 0,
    "sha256": "db119ea909ccaab7b133b8b9d6dcf3cf26dc568d66de9e39f3ce6064164ccd86",
-   "transform": "2.0.0",
-   "code": "27a62643ef61fc70491ed57ab9e17f9efc2d66ef"
+   "transform": "2.0.1",
+   "code": "b266b4a2a7ce8a190234b9af254a0a81e9bd5f03"
   }
  }
 }
