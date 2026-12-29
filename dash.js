@@ -324,6 +324,9 @@ async function live() {
     Atlas.liveKp().then(k => { kpLive = k; if (spaceweather.data) { spaceweather.sig = null; show(spaceweather); } }).catch(e => console.warn('live Kp', e.message)),
     (async () => { try { if (events.data) evLive = await Atlas.liveEvents(10); else { const all = await Atlas.liveEvents(365); events.data = [{rows: all.map(e => Object.values(e)), cols: Object.keys(all[0]), category_titles: {}}]; events.error = null; } events.liveAt = Date.now(); show(events); } catch (e) { console.warn('live EONET', e.message); if (!events.data) fail(events, e); } })()]);
 }
-async function refresh() { try { await Atlas.loadManifest(); linked = true; } catch (e) { linked = false; console.warn('manifest', e.message); } await Promise.all(DASH.map(load)); chips(); await live(); chips(); }
-chips(); refresh(); Atlas.schedule(refresh, 5); setInterval(() => { if (!document.hidden) { chips(); DASH.forEach(d => { if (d.data) show(d); }); } }, 6e4);
+async function refresh() { try { await Atlas.loadManifest(); linked = true; } catch (e) { linked = false; console.warn('manifest', e.message); } await Promise.all(DASH.map(load)); chips(); hold(); await live(); chips(); }
+/* text filled in above a linked section pushes it down: hold the position until the reader moves */
+let moved = !location.hash; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { moved = true; }, {passive: true, once: true}));
+const hold = () => { if (!moved) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant', block: 'start'}); };
+chips(); refresh().then(() => { hold(); setTimeout(hold, 600); }); Atlas.schedule(refresh, 5); setInterval(() => { if (!document.hidden) { chips(); DASH.forEach(d => { if (d.data) show(d); }); } }, 6e4);
 }
