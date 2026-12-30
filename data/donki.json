@@ -1,7 +1,6 @@
 {"source":"NASA CCMC DONKI",
 "days":90,
 "flr":[
-{"t":"2026-09-30T02:46Z","cls":"C8.6","loc":"N11W48","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/FLR/48900/-1","id":"2026-09-30T02:30:00-FLR-001","begin":"2026-09-30T02:30Z"},
 {"t":"2026-10-04T06:19Z","cls":"B3.2","loc":"S20W62","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/FLR/48956/-1","id":"2026-10-04T06:13:00-FLR-001","begin":"2026-10-04T06:13Z"},
 {"t":"2026-10-04T06:30Z","cls":"B9.3","loc":"S19W62","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/FLR/48957/-1","id":"2026-10-04T06:21:00-FLR-001","begin":"2026-10-04T06:21Z"},
 {"t":"2026-10-05T18:48Z","cls":"M1.0","loc":"N20E10","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/FLR/48985/-1","id":"2026-10-05T18:36:00-FLR-001","begin":"2026-10-05T18:36Z"},
@@ -48,8 +47,6 @@
 {"t":"2026-12-29T05:20Z","cls":"C3.0","loc":"N19E60","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/FLR/50247/-1","id":"2026-12-29T05:07:00-FLR-001","begin":"2026-12-29T05:07Z"}
 ],
 "cme":[
-{"t":"2026-09-30T03:12Z","speed":488.0,"type":"S","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/CME/48901/-1","id":"2026-09-30T03:12:00-CME-001","half":36.0,"tech":"SWPC_CAT","cat":"M2M_CATALOG"},
-{"t":"2026-09-30T11:36Z","speed":365.0,"type":"S","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/CME/48907/-1","id":"2026-09-30T11:36:00-CME-001","half":20.0,"tech":"SWPC_CAT","cat":"M2M_CATALOG"},
 {"t":"2026-10-01T02:36Z","speed":476.0,"type":"S","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/CME/48911/-1","id":"2026-10-01T02:36:00-CME-001","half":10.0,"tech":"SWPC_CAT","cat":"M2M_CATALOG"},
 {"t":"2026-10-01T03:12Z","speed":432.0,"type":"S","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/CME/48913/-1","id":"2026-10-01T03:12:00-CME-001","half":13.0,"tech":"SWPC_CAT","cat":"M2M_CATALOG"},
 {"t":"2026-10-02T00:53Z","speed":255.0,"type":"S","link":"https://ccmc.gsfc.nasa.gov/DONKI/view/CME/48924/-1","id":"2026-10-02T00:53:00-CME-001","half":28.0,"tech":"SWPC_CAT","cat":"M2M_CATALOG"},
@@ -371,4 +368,4 @@
 {"t":"2026-10-31T18:00Z","kp":6.0,"link":"https://ccmc.gsfc.nasa.gov/DONKI/view/GST/49348/-1","id":"2026-10-31T18:00:00-GST-001","kps":[["2026-10-31T21:00Z",6.0]]},
 {"t":"2026-12-24T03:00Z","kp":5.67,"link":"https://ccmc.gsfc.nasa.gov/DONKI/view/GST/50152/-1","id":"2026-12-24T03:00:00-GST-001","kps":[["2026-12-24T06:00Z",5.67],["2026-12-24T21:00Z",5.67]]}
 ],
-"_updated":"2026-12-29T23:33Z"}
+"_updated":"2026-12-30T06:16Z"}
