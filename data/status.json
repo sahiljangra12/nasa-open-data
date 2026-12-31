@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T02:39Z",
+ "updated": "2026-12-31T10:47Z",
  "status": {
   "gistemp": "ok",
   "closeapproach": "ok",
@@ -7,7 +7,7 @@
   "exoplanets": "ok",
   "donki": "ok",
   "swpc": "ok",
-  "eonet": "ok",
+  "eonet": "error: FetchError: HTTP 504 <!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><body>\n<h1>Gateway Timeout</h1>\n<p>The gateway did not",
   "apod": "ok"
  }
 }
