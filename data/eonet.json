@@ -10664,6 +10664,21 @@
 ["EONET_27488","Wildfire in Nigeria 1034780",["wildfires"],"2026-12-27T00:00Z","2026-12-21T19:00Z","2026-12-21T19:00Z",1,5.707,11.136,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034780"],
 ["EONET_27489","Wildfire in Brazil 1034783",["wildfires"],"2026-12-28T00:00Z","2026-12-20T19:00Z","2026-12-20T19:00Z",1,-52.627,-1.639,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034783"],
 ["EONET_27490","Wildfire in Central African Republic 1034781",["wildfires"],"2026-12-27T00:00Z","2026-12-20T19:00Z","2026-12-20T19:00Z",1,23.88,7.945,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034781"],
-["EONET_27491","Wildfire in Central African Republic, Democratic Republic of the Congo 1034775",["wildfires"],"2026-12-27T00:00Z","2026-12-20T19:00Z","2026-12-20T19:00Z",1,19.157,4.892,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034775"]
+["EONET_27491","Wildfire in Central African Republic, Democratic Republic of the Congo 1034775",["wildfires"],"2026-12-27T00:00Z","2026-12-20T19:00Z","2026-12-20T19:00Z",1,19.157,4.892,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034775"],
+["EONET_27492","Flood in Seychelles 1104341",["floods"],"2026-12-29T00:00Z","2026-12-27T20:00Z","2026-12-27T20:00Z",1,55.446,-4.659,"https://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104341"],
+["EONET_27493","Flood in Australia 1104343",["floods"],"2026-12-26T00:00Z","2026-12-24T20:00Z","2026-12-24T20:00Z",1,151.768,-32.915,"https://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104343"],
+["EONET_27494","Wildfire in Australia 1034796",["wildfires"],"2026-12-29T00:00Z","2026-12-28T19:00Z","2026-12-28T19:00Z",1,134.17,-17.248,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034796"],
+["EONET_27495","Wildfire in Central African Republic 1034794",["wildfires"],"2026-12-29T00:00Z","2026-12-27T19:00Z","2026-12-27T19:00Z",1,21.266,8.619,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034794"],
+["EONET_27496","Wildfire in Australia 1034797",["wildfires"],"2026-12-29T00:00Z","2026-12-26T19:00Z","2026-12-26T19:00Z",1,134.369,-17.524,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034797"],
+["EONET_27497","Wildfire in South Sudan 1034785",["wildfires"],"2026-12-28T00:00Z","2026-12-26T19:00Z","2026-12-26T19:00Z",1,26.789,6.524,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034785"],
+["EONET_27498","Wildfire in South Sudan 1034786",["wildfires"],"2026-12-28T00:00Z","2026-12-26T19:00Z","2026-12-26T19:00Z",1,27.67,5.673,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034786"],
+["EONET_27499","Wildfire in South Sudan 1034787",["wildfires"],"2026-12-28T00:00Z","2026-12-25T19:00Z","2026-12-25T19:00Z",1,29.359,5.586,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034787"],
+["EONET_27500","Wildfire in South Sudan, Central African Republic 1034788",["wildfires"],"2026-12-28T00:00Z","2026-12-25T19:00Z","2026-12-25T19:00Z",1,26.908,5.855,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034788"],
+["EONET_27501","Wildfire in Central African Republic 1034789",["wildfires"],"2026-12-29T00:00Z","2026-12-25T19:00Z","2026-12-25T19:00Z",1,23.55,7.871,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034789"],
+["EONET_27502","Wildfire in Ethiopia 1034790",["wildfires"],"2026-12-28T00:00Z","2026-12-24T19:00Z","2026-12-24T19:00Z",1,35.879,9.654,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034790"],
+["EONET_27503","Wildfire in South Sudan, Central African Republic 1034791",["wildfires"],"2026-12-29T00:00Z","2026-12-23T19:00Z","2026-12-23T19:00Z",1,25.672,6.935,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034791"],
+["EONET_27504","Wildfire in South Sudan, Central African Republic 1034792",["wildfires"],"2026-12-28T00:00Z","2026-12-22T19:00Z","2026-12-22T19:00Z",1,25.059,7.564,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034792"],
+["EONET_27505","Wildfire in Australia 1034795",["wildfires"],"2026-12-29T00:00Z","2026-12-21T19:00Z","2026-12-21T19:00Z",1,143.818,-18.825,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034795"],
+["EONET_27506","Wildfire in South Sudan 1034793",["wildfires"],"2026-12-28T00:00Z","2026-12-15T19:00Z","2026-12-15T19:00Z",1,30.035,9.088,"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034793"]
 ],
-"_updated":"2026-12-30T14:26Z"}
+"_updated":"2026-12-31T02:39Z"}
