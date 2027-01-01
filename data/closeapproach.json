@@ -2,7 +2,7 @@
 "window_days":[-30,60],
 "max_ld":19.5,
 "time_note":"date is TDB as published by JPL; utc is converted (TDB - 69.184 s)",
-"sentry_listed":2284,
+"sentry_listed":2285,
 "rows":[
 {"name":"(2026 XB)","des":"2026 XB","date":"2026-Dec-01 16:35","au":0.0278010533290548,"ld":10.82,"v":10.53,"h":25.672,"diam_km":null,"diam_sigma_km":null,"utc":"2026-12-01T16:34:13Z","jd_tdb":2461376.191226999,"au_min":0.0277388392553672,"au_max":0.0278632669207597,"t_sigma":"< 00:01","pha":false,"sentry":false},
 {"name":"(2026 WK4)","des":"2026 WK4","date":"2026-Dec-01 18:05","au":0.0191400947336872,"ld":7.45,"v":14.5,"h":26.234,"diam_km":null,"diam_sigma_km":null,"utc":"2026-12-01T18:03:24Z","jd_tdb":2461376.253159835,"au_min":0.0190384886124132,"au_max":0.0192416994275204,"t_sigma":"< 00:01","pha":false,"sentry":false},
@@ -166,6 +166,7 @@
 {"name":"(2026 YY3)","des":"2026 YY3","date":"2026-Dec-29 04:13","au":0.0256221447433871,"ld":9.97,"v":6.07,"h":26.006,"diam_km":null,"diam_sigma_km":null,"utc":"2026-12-29T04:11:35Z","jd_tdb":2461403.675516254,"au_min":0.0254720703632494,"au_max":0.0257722103083084,"t_sigma":"00:12","pha":false,"sentry":false},
 {"name":"(2026 YW2)","des":"2026 YW2","date":"2026-Dec-29 06:48","au":0.0445583007845308,"ld":17.34,"v":14.1,"h":25.592,"diam_km":null,"diam_sigma_km":null,"utc":"2026-12-29T06:47:08Z","jd_tdb":2461403.783529406,"au_min":0.0442218183666,"au_max":0.0448947801729344,"t_sigma":"00:03","pha":false,"sentry":false},
 {"name":"(2026 YS1)","des":"2026 YS1","date":"2026-Dec-29 08:36","au":0.049151699268413,"ld":19.13,"v":11.9,"h":25.358,"diam_km":null,"diam_sigma_km":null,"utc":"2026-12-29T08:34:29Z","jd_tdb":2461403.858079638,"au_min":0.0485721047077746,"au_max":0.0497312846351713,"t_sigma":"00:08","pha":false,"sentry":false},
+{"name":"(2027 AC)","des":"2027 AC","date":"2026-Dec-29 12:01","au":0.034786072952931,"ld":13.54,"v":8.5,"h":26.25,"diam_km":null,"diam_sigma_km":null,"utc":"2026-12-29T11:59:43Z","jd_tdb":2461404.000600157,"au_min":0.034394125475584,"au_max":0.0351885204881499,"t_sigma":"01:18","pha":false,"sentry":false},
 {"name":"(2026 YP2)","des":"2026 YP2","date":"2026-Dec-29 12:24","au":0.00277239651617941,"ld":1.08,"v":14.64,"h":27.354,"diam_km":null,"diam_sigma_km":null,"utc":"2026-12-29T12:22:32Z","jd_tdb":2461404.016449293,"au_min":0.00276783082113831,"au_max":0.00277696207924782,"t_sigma":"< 00:01","pha":false,"sentry":false},
 {"name":"(2026 YE3)","des":"2026 YE3","date":"2026-Dec-29 14:21","au":0.000915868294820622,"ld":0.36,"v":6.68,"h":28.469,"diam_km":null,"diam_sigma_km":null,"utc":"2026-12-29T14:19:54Z","jd_tdb":2461404.097955056,"au_min":0.000915241145051363,"au_max":0.000916495385472541,"t_sigma":"< 00:01","pha":false,"sentry":false},
 {"name":"(2026 YF3)","des":"2026 YF3","date":"2026-Dec-30 03:18","au":0.0198838137621644,"ld":7.74,"v":6.0,"h":25.447,"diam_km":null,"diam_sigma_km":null,"utc":"2026-12-30T03:16:54Z","jd_tdb":2461404.637536357,"au_min":0.0198134481023977,"au_max":0.0199541756413144,"t_sigma":"00:03","pha":false,"sentry":false},
@@ -179,6 +180,7 @@
 {"name":"(2023 FP1)","des":"2023 FP1","date":"2027-Jan-03 01:30","au":0.0314212214914989,"ld":12.23,"v":2.9,"h":26.55,"diam_km":null,"diam_sigma_km":null,"utc":"2027-01-03T01:28:43Z","jd_tdb":2461408.562410587,"au_min":0.0306436951144444,"au_max":0.0321985736232854,"t_sigma":"07:12","pha":false,"sentry":false},
 {"name":"(2026 XP5)","des":"2026 XP5","date":"2027-Jan-03 15:40","au":0.0056377176397267,"ld":2.19,"v":7.22,"h":25.569,"diam_km":null,"diam_sigma_km":null,"utc":"2027-01-03T15:38:59Z","jd_tdb":2461409.152877272,"au_min":0.00562536353152641,"au_max":0.00565007078282095,"t_sigma":"< 00:01","pha":false,"sentry":false},
 {"name":"(2026 YX2)","des":"2026 YX2","date":"2027-Jan-03 21:03","au":0.0192841300414557,"ld":7.5,"v":7.36,"h":27.78,"diam_km":null,"diam_sigma_km":null,"utc":"2027-01-03T21:02:13Z","jd_tdb":2461409.377343356,"au_min":0.019165497786289,"au_max":0.0194027551983202,"t_sigma":"< 00:01","pha":false,"sentry":false},
+{"name":"(2027 AB)","des":"2027 AB","date":"2027-Jan-04 10:31","au":0.0110153067036154,"ld":4.29,"v":12.54,"h":25.978,"diam_km":null,"diam_sigma_km":null,"utc":"2027-01-04T10:29:36Z","jd_tdb":2461409.938028135,"au_min":0.0107473172592958,"au_max":0.0112832995465396,"t_sigma":"00:21","pha":false,"sentry":true},
 {"name":"(2026 YM)","des":"2026 YM","date":"2027-Jan-04 23:33","au":0.0452550273362069,"ld":17.61,"v":6.84,"h":25.459,"diam_km":null,"diam_sigma_km":null,"utc":"2027-01-04T23:31:39Z","jd_tdb":2461410.481110361,"au_min":0.0450353232827678,"au_max":0.0454747259872376,"t_sigma":"< 00:01","pha":false,"sentry":false},
 {"name":"(2027 AA)","des":"2027 AA","date":"2027-Jan-05 01:03","au":0.019933818191863,"ld":7.76,"v":13.29,"h":26.854,"diam_km":null,"diam_sigma_km":null,"utc":"2027-01-05T01:01:49Z","jd_tdb":2461410.543724607,"au_min":0.0198469363485247,"au_max":0.0200206991657541,"t_sigma":"00:05","pha":false,"sentry":false},
 {"name":"(2026 YS3)","des":"2026 YS3","date":"2027-Jan-05 06:01","au":0.0084392358367748,"ld":3.28,"v":3.83,"h":27.342,"diam_km":null,"diam_sigma_km":null,"utc":"2027-01-05T05:59:35Z","jd_tdb":2461410.750513508,"au_min":0.00840879932621642,"au_max":0.00846966249908994,"t_sigma":"00:02","pha":false,"sentry":true},
@@ -209,4 +211,4 @@
 {"name":"(2017 DS37)","des":"2017 DS37","date":"2027-Mar-01 17:31","au":0.0266723290282994,"ld":10.38,"v":5.92,"h":27.3,"diam_km":null,"diam_sigma_km":null,"utc":"2027-03-01T17:30:12Z","jd_tdb":2461466.230110585,"au_min":0.0227065186387643,"au_max":0.0316501351986262,"t_sigma":"07:36","pha":false,"sentry":false},
 {"name":"(2016 DW1)","des":"2016 DW1","date":"2027-Mar-03 23:14","au":0.0355937893000638,"ld":13.85,"v":9.2,"h":25.9,"diam_km":null,"diam_sigma_km":null,"utc":"2027-03-03T23:12:23Z","jd_tdb":2461468.467729035,"au_min":0.0355081115882112,"au_max":0.0820715608848963,"t_sigma":"2_05:56","pha":false,"sentry":false}
 ],
-"_updated":"2027-01-01T16:41Z"}
+"_updated":"2027-01-01T22:43Z"}
