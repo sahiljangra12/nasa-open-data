@@ -2,7 +2,7 @@
 "window_days":[-30,60],
 "max_ld":19.5,
 "time_note":"date is TDB as published by JPL; utc is converted (TDB - 69.184 s)",
-"sentry_listed":2286,
+"sentry_listed":2287,
 "rows":[
 {"name":"(2026 XB)","des":"2026 XB","date":"2026-Dec-01 16:35","au":0.0278010533290548,"ld":10.82,"v":10.53,"h":25.672,"diam_km":null,"diam_sigma_km":null,"utc":"2026-12-01T16:34:13Z","jd_tdb":2461376.191226999,"au_min":0.0277388392553672,"au_max":0.0278632669207597,"t_sigma":"< 00:01","pha":false,"sentry":false},
 {"name":"(2026 WK4)","des":"2026 WK4","date":"2026-Dec-01 18:05","au":0.0191400947336872,"ld":7.45,"v":14.5,"h":26.234,"diam_km":null,"diam_sigma_km":null,"utc":"2026-12-01T18:03:24Z","jd_tdb":2461376.253159835,"au_min":0.0190384886124132,"au_max":0.0192416994275204,"t_sigma":"< 00:01","pha":false,"sentry":false},
@@ -173,7 +173,7 @@
 {"name":"(2017 YL5)","des":"2017 YL5","date":"2026-Dec-30 08:48","au":0.00979202192044949,"ld":3.81,"v":20.74,"h":23.8,"diam_km":null,"diam_sigma_km":null,"utc":"2026-12-30T08:46:26Z","jd_tdb":2461404.866383248,"au_min":0.00979139088654815,"au_max":0.00979265295489074,"t_sigma":"< 00:01","pha":false,"sentry":false},
 {"name":"(2026 YR3)","des":"2026 YR3","date":"2026-Dec-30 23:59","au":0.00117631559000299,"ld":0.46,"v":12.48,"h":27.001,"diam_km":null,"diam_sigma_km":null,"utc":"2026-12-30T23:57:39Z","jd_tdb":2461405.499170027,"au_min":0.0011743384716151,"au_max":0.00117829305892917,"t_sigma":"00:04","pha":false,"sentry":false},
 {"name":"(2026 YM3)","des":"2026 YM3","date":"2027-Jan-02 05:10","au":0.00410943130486379,"ld":1.6,"v":7.34,"h":28.394,"diam_km":null,"diam_sigma_km":null,"utc":"2027-01-02T05:09:16Z","jd_tdb":2461407.715572464,"au_min":0.00410016262435728,"au_max":0.00411869917184677,"t_sigma":"00:01","pha":false,"sentry":false},
-{"name":"(2026 YT3)","des":"2026 YT3","date":"2027-Jan-02 09:59","au":0.0186739694731761,"ld":7.27,"v":6.01,"h":26.689,"diam_km":null,"diam_sigma_km":null,"utc":"2027-01-02T09:58:19Z","jd_tdb":2461407.916294474,"au_min":0.0186334177771169,"au_max":0.0187145197642655,"t_sigma":"00:02","pha":false,"sentry":false},
+{"name":"(2026 YT3)","des":"2026 YT3","date":"2027-Jan-02 09:59","au":0.0186739694731761,"ld":7.27,"v":6.01,"h":26.689,"diam_km":null,"diam_sigma_km":null,"utc":"2027-01-02T09:58:19Z","jd_tdb":2461407.916294474,"au_min":0.0186334177771169,"au_max":0.0187145197642655,"t_sigma":"00:02","pha":false,"sentry":true},
 {"name":"(2026 XM6)","des":"2026 XM6","date":"2027-Jan-02 11:18","au":0.0420278472369122,"ld":16.36,"v":10.27,"h":24.037,"diam_km":null,"diam_sigma_km":null,"utc":"2027-01-02T11:16:50Z","jd_tdb":2461407.970825469,"au_min":0.0417803540343151,"au_max":0.0422753370517834,"t_sigma":"00:03","pha":false,"sentry":false},
 {"name":"(2026 XP5)","des":"2026 XP5","date":"2027-Jan-03 15:39","au":0.00563522936006206,"ld":2.19,"v":7.22,"h":25.534,"diam_km":null,"diam_sigma_km":null,"utc":"2027-01-03T15:37:28Z","jd_tdb":2461409.151820992,"au_min":0.00561069855113898,"au_max":0.00565975624039092,"t_sigma":"00:09","pha":false,"sentry":false},
 {"name":"(2026 YX2)","des":"2026 YX2","date":"2027-Jan-03 20:58","au":0.0192807293456505,"ld":7.5,"v":7.37,"h":27.534,"diam_km":null,"diam_sigma_km":null,"utc":"2027-01-03T20:56:35Z","jd_tdb":2461409.373422963,"au_min":0.0189703690736776,"au_max":0.0195925503531574,"t_sigma":"01:20","pha":false,"sentry":false},
@@ -205,4 +205,4 @@
 {"name":"(2017 DS37)","des":"2017 DS37","date":"2027-Mar-01 17:31","au":0.0266723290282994,"ld":10.38,"v":5.92,"h":27.3,"diam_km":null,"diam_sigma_km":null,"utc":"2027-03-01T17:30:12Z","jd_tdb":2461466.230110585,"au_min":0.0227065186387643,"au_max":0.0316501351986262,"t_sigma":"07:36","pha":false,"sentry":false},
 {"name":"(2016 DW1)","des":"2016 DW1","date":"2027-Mar-03 23:14","au":0.0355937893000638,"ld":13.85,"v":9.2,"h":25.9,"diam_km":null,"diam_sigma_km":null,"utc":"2027-03-03T23:12:23Z","jd_tdb":2461468.467729035,"au_min":0.0355081115882112,"au_max":0.0820715608848963,"t_sigma":"2_05:56","pha":false,"sentry":false}
 ],
-"_updated":"2027-01-01T00:29Z"}
+"_updated":"2027-01-01T08:13Z"}
