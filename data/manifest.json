@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated": "2027-01-01T08:13Z",
+ "updated": "2027-01-01T16:41Z",
  "transform": "2.0.1",
  "datasets": {
   "gistemp": {
-   "retrieved": "2027-01-01T08:13Z",
+   "retrieved": "2027-01-01T16:41Z",
    "title": "Global temperature",
    "source": "NASA GISS GISTEMP v4",
    "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
@@ -20,7 +20,7 @@
     "lag": 1800
    },
    "baseline": "1951-1980 mean",
-   "checked": "2027-01-01T08:13Z",
+   "checked": "2027-01-01T16:41Z",
    "records": 1764,
    "valid": 1763,
    "missing": {
@@ -80,7 +80,7 @@
    "code": "b266b4a2a7ce8a190234b9af254a0a81e9bd5f03"
   },
   "closeapproach": {
-   "retrieved": "2027-01-01T08:13Z",
+   "retrieved": "2027-01-01T16:41Z",
    "title": "Asteroid flybys",
    "source": "NASA/JPL CNEOS close-approach API",
    "url": "https://ssd-api.jpl.nasa.gov/cad.api",
@@ -98,12 +98,12 @@
     "stale": 72,
     "lag": null
    },
-   "checked": "2027-01-01T08:13Z",
-   "records": 200,
-   "valid": 200,
+   "checked": "2027-01-01T16:41Z",
+   "records": 204,
+   "valid": 204,
    "missing": {
     "h": 0,
-    "diam_km": 200,
+    "diam_km": 204,
     "t_sigma": 0
    },
    "duplicates": 0,
@@ -132,15 +132,15 @@
    ],
    "latest": "2027-03-03T23:12:23Z",
    "published": null,
-   "changed": "2027-01-01T08:13Z",
+   "changed": "2027-01-01T16:41Z",
    "ok": true,
    "failures": 0,
-   "sha256": "c982835b67a80dfe0e97c397a94b2eb6cadf801c83df6ab8327d37a48609ba91",
+   "sha256": "b9d3ec2aa035f44858cfa1d2e2a6e6367353e31299905f470c8f1afd5e19129b",
    "transform": "2.0.1",
-   "code": "c95870904b1bb7daa462cd01a9cd2bb708169ffe"
+   "code": "2c701372d1a889ba87640e10cd38f092b2f05adb"
   },
   "fireballs": {
-   "retrieved": "2027-01-01T08:13Z",
+   "retrieved": "2027-01-01T16:41Z",
    "title": "Fireballs",
    "source": "NASA/JPL CNEOS fireball API",
    "url": "https://ssd-api.jpl.nasa.gov/fireball.api",
@@ -159,7 +159,7 @@
     "stale": 336,
     "lag": null
    },
-   "checked": "2027-01-01T08:13Z",
+   "checked": "2027-01-01T16:41Z",
    "records": 1074,
    "valid": 1074,
    "missing": {
@@ -200,7 +200,7 @@
    "failures": 0,
    "sha256": "9c400f4dbfbc32d1f6399a70c538a9c8a976c3a54bc440517c6bfc1c6adca4e9",
    "transform": "2.0.1",
-   "code": "c95870904b1bb7daa462cd01a9cd2bb708169ffe"
+   "code": "2c701372d1a889ba87640e10cd38f092b2f05adb"
   },
   "exoplanets": {
    "retrieved": "2027-01-01T08:13Z",
@@ -287,12 +287,12 @@
     "stale": 72,
     "lag": null
    },
-   "checked": "2027-01-01T08:13Z",
+   "checked": "2027-01-01T16:41Z",
    "feeds": {
     "flr": {
-     "checked": "2027-01-01T08:13Z",
+     "checked": "2027-01-01T16:41Z",
      "ok": true,
-     "retrieved": "2027-01-01T08:13Z",
+     "retrieved": "2027-01-01T16:41Z",
      "failures": 0,
      "latest": "2026-12-31T23:05Z",
      "records": 48,
@@ -317,13 +317,13 @@
      ]
     },
     "cme": {
-     "checked": "2027-01-01T08:13Z",
+     "checked": "2027-01-01T16:41Z",
      "ok": true,
-     "retrieved": "2027-01-01T08:13Z",
+     "retrieved": "2027-01-01T16:41Z",
      "failures": 0,
-     "latest": "2026-12-31T05:12Z",
-     "records": 314,
-     "valid": 314,
+     "latest": "2027-01-01T09:36Z",
+     "records": 316,
+     "valid": 316,
      "missing": {
       "speed": 1
      },
@@ -344,9 +344,9 @@
      ]
     },
     "gst": {
-     "checked": "2027-01-01T08:13Z",
+     "checked": "2027-01-01T16:41Z",
      "ok": true,
-     "retrieved": "2027-01-01T08:13Z",
+     "retrieved": "2027-01-01T16:41Z",
      "failures": 0,
      "latest": "2026-12-24T03:00Z",
      "records": 4,
@@ -375,17 +375,17 @@
      ]
     }
    },
-   "latest": "2026-12-31T23:05Z",
-   "records": 366,
-   "valid": 366,
+   "latest": "2027-01-01T09:36Z",
+   "records": 368,
+   "valid": 368,
    "partial": [],
-   "changed": "2027-01-01T08:13Z",
+   "changed": "2027-01-01T16:41Z",
    "ok": true,
-   "retrieved": "2027-01-01T08:13Z",
+   "retrieved": "2027-01-01T16:41Z",
    "failures": 0,
-   "sha256": "42dd1d6021b3562b08e6da6dc4e712a64c47d4f491fec7f4c584541e1ba10855",
+   "sha256": "317816f6c4a1c20d5b2a677d6c15dd4a1bddfc0ecbfb9fa33c481f15b5b65062",
    "transform": "2.0.1",
-   "code": "c95870904b1bb7daa462cd01a9cd2bb708169ffe"
+   "code": "2c701372d1a889ba87640e10cd38f092b2f05adb"
   },
   "swpc": {
    "title": "Space weather, NOAA",
@@ -401,14 +401,14 @@
     "stale": 48,
     "lag": 20
    },
-   "checked": "2027-01-01T08:13Z",
+   "checked": "2027-01-01T16:41Z",
    "feeds": {
     "kp": {
-     "checked": "2027-01-01T08:13Z",
+     "checked": "2027-01-01T16:41Z",
      "ok": true,
-     "retrieved": "2027-01-01T08:13Z",
+     "retrieved": "2027-01-01T16:41Z",
      "failures": 0,
-     "latest": "2027-01-01T03:00Z",
+     "latest": "2027-01-01T12:00Z",
      "records": 81,
      "valid": 81,
      "missing": {},
@@ -429,13 +429,13 @@
      ]
     },
     "flares": {
-     "checked": "2027-01-01T08:13Z",
+     "checked": "2027-01-01T16:41Z",
      "ok": true,
-     "retrieved": "2027-01-01T08:13Z",
+     "retrieved": "2027-01-01T16:41Z",
      "failures": 0,
-     "latest": "2027-01-01T03:14Z",
-     "records": 59,
-     "valid": 59,
+     "latest": "2027-01-01T14:47Z",
+     "records": 65,
+     "valid": 65,
      "missing": {},
      "duplicates": 0,
      "validation": [
@@ -450,17 +450,17 @@
      ]
     }
    },
-   "latest": "2027-01-01T03:14Z",
-   "records": 140,
-   "valid": 140,
+   "latest": "2027-01-01T14:47Z",
+   "records": 146,
+   "valid": 146,
    "partial": [],
-   "changed": "2027-01-01T08:13Z",
+   "changed": "2027-01-01T16:41Z",
    "ok": true,
-   "retrieved": "2027-01-01T08:13Z",
+   "retrieved": "2027-01-01T16:41Z",
    "failures": 0,
-   "sha256": "c1866584b8506a79a65f49032a988a294debd351578932ba03b2ec971cc6f12e",
+   "sha256": "e395cbfc08f071517a22d17b112e4b69eba8f0db78cd3287cc01b1bd45f46a4a",
    "transform": "2.0.1",
-   "code": "c95870904b1bb7daa462cd01a9cd2bb708169ffe"
+   "code": "2c701372d1a889ba87640e10cd38f092b2f05adb"
   },
   "eonet": {
    "title": "Earth events",
@@ -477,9 +477,9 @@
     "stale": 168,
     "lag": null
    },
-   "checked": "2027-01-01T00:29Z",
-   "records": 10665,
-   "valid": 10665,
+   "checked": "2027-01-01T16:41Z",
+   "records": 10622,
+   "valid": 10622,
    "missing": {
     "category": 0,
     "source link": 0,
@@ -542,16 +542,16 @@
    ],
    "latest": "2026-12-29T19:00Z",
    "published": null,
-   "changed": "2027-01-01T00:29Z",
+   "changed": "2027-01-01T16:41Z",
    "ok": true,
-   "retrieved": "2027-01-01T00:29Z",
+   "retrieved": "2027-01-01T16:41Z",
    "failures": 0,
-   "sha256": "2913ef3f7be0530f231e2f3d15596e1f35aad81832163cf2d7aa22f9d32c1cca",
+   "sha256": "cbad27e29653fc6318180f419f47cdfc347834ee8ca9ce9938b0b07e182e504f",
    "transform": "2.0.1",
-   "code": "4744d6fc340fdc5bb449b2224c104d038818510a"
+   "code": "2c701372d1a889ba87640e10cd38f092b2f05adb"
   },
   "apod": {
-   "retrieved": "2027-01-01T08:13Z",
+   "retrieved": "2027-01-01T16:41Z",
    "title": "Astronomy Picture of the Day",
    "source": "NASA APOD",
    "url": "https://science.nasa.gov/feed/apod-basic/",
@@ -563,7 +563,7 @@
     "stale": 72,
     "lag": 60
    },
-   "checked": "2027-01-01T08:13Z",
+   "checked": "2027-01-01T16:41Z",
    "records": 1,
    "valid": 1,
    "missing": {},
@@ -586,7 +586,7 @@
    "failures": 0,
    "sha256": "ea627f650db58acf0fb3ad25a64fa654287d60cb91774647b3cda6fa4b4f3570",
    "transform": "2.0.1",
-   "code": "c95870904b1bb7daa462cd01a9cd2bb708169ffe"
+   "code": "2c701372d1a889ba87640e10cd38f092b2f05adb"
   }
  }
 }
